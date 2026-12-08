@@ -1,50 +1,26 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import Layout from '@/components/Layout';
 import { FadeIn, StaggerGrid, StaggerItem } from '@/components/Motion';
 import { useAppStore } from '@/store';
 import { translations } from '@/lib/translations';
-import api, { getAssetUrl } from '@/lib/api';
+import { getAssetUrl } from '@/lib/api';
 import { FiLinkedin, FiMail, FiRefreshCw, FiUsers, FiSearch } from 'react-icons/fi';
-
-interface TeamMember {
-  id: number | string;
-  name_en: string;
-  name_ar: string;
-  position_en: string;
-  position_ar: string;
-  bio_en: string;
-  bio_ar: string;
-  image: string | null;
-  linkedin: string | null;
-  email: string | null;
-  phone: string | null;
-}
+import { useApi, TeamMember } from '@/hooks/useApi';
 
 const Team = () => {
   const { language } = useAppStore();
   const t = translations[language];
   const page = t.teamPage;
-  const [teamMembers, setTeamMembers] = useState<TeamMember[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
+
+  const { teamMembers, loading: apiLoading, errors, fetchTeamMembers } = useApi();
+  const loading = apiLoading.teamMembers;
+  const error = errors.teamMembers;
 
   useEffect(() => {
-    fetchTeamMembers();
-  }, []);
-
-  const fetchTeamMembers = async () => {
-    setLoading(true);
-    setError(false);
-    try {
-      const response = await api.get('/team-members');
-      const data = response.data?.data || response.data || [];
-      setTeamMembers(Array.isArray(data) ? data.map((item: any) => item ? { ...item, id: item.id ?? item._id } : null).filter(Boolean) : []);
-    } catch (error) {
-      setError(true);
-    } finally {
-      setLoading(false);
+    if (teamMembers.length === 0) {
+      fetchTeamMembers();
     }
-  };
+  }, [teamMembers.length]);
 
   return (
     <Layout title={t.team.title}>
@@ -52,7 +28,7 @@ const Team = () => {
         {/* Hero Section */}
         <section className="relative overflow-hidden bg-black pt-32 pb-20 lg:pt-48 lg:pb-32">
           <img src="/images/breadcrumb.jpg" alt="Our Team" className="absolute inset-0 h-full w-full object-cover opacity-50" />
-          
+
           <FadeIn className="max-w-[1360px] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin relative z-10 text-center text-white">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-sm bg-white/10 text-white font-label-sm text-xs uppercase tracking-[0.2em] mb-6 border border-white/20">
               <span className="w-1.5 h-1.5 rounded-sm bg-secondary-fixed"></span>
@@ -98,7 +74,7 @@ const Team = () => {
                 <p className="font-body-md text-body-md text-on-surface-variant mb-space-lg leading-relaxed">
                   {language === 'en' ? 'Unable to load team members. Please try again.' : 'تعذر تحميل أعضاء الفريق. يرجى المحاولة مرة أخرى.'}
                 </p>
-                <button onClick={fetchTeamMembers} className="inline-flex items-center gap-2 px-space-lg py-3 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-colors">
+                <button onClick={fetchTeamMembers} className="inline-flex items-center gap-2 px-space-lg py-3 rounded-xl bg-primary text-on-primary font-label-md text-label-md hover:bg-primary/90 transition-colors">
                   <FiRefreshCw className="w-4 h-4" />
                   {language === 'en' ? 'Retry' : 'إعادة المحاولة'}
                 </button>
@@ -114,9 +90,9 @@ const Team = () => {
               <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {teamMembers.map((member) => (
                   <StaggerItem key={member.id}>
-                    <div className="bg-surface-container-lowest p-8 text-left group transition-all duration-500 hover:-translate-y-2 hover:shadow-xl border border-outline-variant/30 hover:border-primary/40 rounded-3xl h-full flex flex-col relative overflow-hidden shadow-sm">
+                    <div className="glass-card p-8 text-start group transition-all duration-500 hover:-translate-y-2 rounded-3xl h-full flex flex-col relative overflow-hidden">
                       <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 pointer-events-none group-hover:bg-primary/10 transition-colors duration-500"></div>
-                      
+
                       {/* Avatar */}
                       <div className="relative w-24 h-24 mb-6 z-10 rounded-full overflow-hidden border-2 border-surface-container group-hover:border-primary/50 transition-colors shadow-sm">
                         {member.image ? (
@@ -154,7 +130,7 @@ const Team = () => {
                         {member.email && (
                           <a
                             href={`mailto:${member.email}`}
-                            className="w-10 h-10 rounded-full bg-surface hover:bg-primary text-on-surface-variant hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm hover:shadow-md border border-outline-variant/30"
+                            className="w-10 h-10 rounded-full bg-surface hover:bg-primary text-on-surface-variant hover:text-on-primary flex items-center justify-center transition-all duration-300 shadow-sm hover:shadow-md border border-outline-variant/30"
                             title="Email"
                           >
                             <FiMail className="w-[18px] h-[18px]" />

@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { useAppStore } from '@/store';
 import { translations } from '@/lib/translations';
 import api from '@/lib/api';
+import { FALLBACK_CATEGORIES } from '@/lib/fallbackData';
 import { FiChevronDown, FiGlobe, FiMenu, FiMoon, FiSun, FiX, FiSearch } from 'react-icons/fi';
 
 const Navbar = () => {
@@ -18,8 +19,8 @@ const Navbar = () => {
 
   const [categories, setCategories] = useState<{ id: string; order: number; slug: string; label: string }[]>([]);
 
-  const logoTextClass = isScrolled 
-    ? 'text-primary group-hover:text-primary-container'
+  const logoTextClass = isScrolled
+    ? 'text-on-surface group-hover:text-primary'
     : (isHome ? 'text-on-surface group-hover:text-primary' : 'text-white group-hover:text-white/80');
 
   const logoSubTextClass = isScrolled
@@ -46,7 +47,7 @@ const Navbar = () => {
       try {
         const res = await api.get('/categories');
         const data = res.data?.data || res.data || [];
-        if (Array.isArray(data)) {
+        if (Array.isArray(data) && data.length > 0) {
           const slugToKey: Record<string, string> = {
             herbs: t.nav.herbs,
             spices: t.nav.spices,
@@ -66,9 +67,25 @@ const Navbar = () => {
               }))
               .sort((a: any, b: any) => a.order - b.order)
           );
+        } else {
+          setCategories(
+            FALLBACK_CATEGORIES.map((c, idx) => ({
+              id: String(c.id),
+              order: idx,
+              slug: c.slug,
+              label: language === 'en' ? c.name_en : c.name_ar,
+            }))
+          );
         }
       } catch {
-        // fallback silently
+        setCategories(
+          FALLBACK_CATEGORIES.map((c, idx) => ({
+            id: String(c.id),
+            order: idx,
+            slug: c.slug,
+            label: language === 'en' ? c.name_en : c.name_ar,
+          }))
+        );
       }
     })();
   }, [language]);
@@ -89,17 +106,23 @@ const Navbar = () => {
       initial={{ opacity: 0, y: -22 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      className={`fixed left-0 right-0 top-0 z-50 transition-all duration-500 ${
-        isScrolled
-          ? 'bg-surface/95 backdrop-blur-md shadow-sm py-0'
-          : 'bg-transparent py-4'
-      } ${language === 'ar' ? 'rtl' : ''}`}
+      className={`fixed left-0 right-0 top-0 z-50 transition-all duration-500 ${isScrolled
+        ? 'py-2.5'
+        : 'py-4'
+        } ${language === 'ar' ? 'rtl' : ''}`}
     >
-      <div className="mx-auto flex h-20 max-w-[1360px] items-center justify-between gap-gutter px-margin-mobile md:px-margin-tablet lg:px-margin">
+      <div
+        className={`mx-auto flex h-16 md:h-[72px] max-w-[1360px] items-center justify-between gap-gutter px-5 md:px-7 transition-all duration-500 ${isScrolled
+            ? 'rounded-2xl mx-3 md:mx-6 xl:mx-auto glass-panel'
+            : isHome
+              ? 'rounded-2xl mx-3 md:mx-6 xl:mx-auto bg-white/45 dark:bg-[#0c2017]/55 backdrop-blur-lg border border-outline-variant/40 shadow-sm'
+              : 'rounded-2xl mx-3 md:mx-6 xl:mx-auto bg-black/30 backdrop-blur-lg border border-white/15'
+          }`}
+      >
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-space-sm group">
-          <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-primary-container text-on-primary transition-transform duration-300 group-hover:scale-105 shadow-sm">
-            <span className="font-headline-sm text-[20px] tracking-tight">OH</span>
+        <Link href="/" className="flex items-center gap-3 group">
+          <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#162d22] to-[#234333] text-[#f3efe6] transition-transform duration-300 group-hover:scale-105 shadow-md border border-secondary/35">
+            <span className="font-serif text-[18px] tracking-tight font-bold">HJ</span>
           </div>
           <div className="flex flex-col">
             <span className={`font-headline-sm text-headline-sm leading-none tracking-tight transition-colors duration-300 ${logoTextClass}`}>
@@ -112,14 +135,16 @@ const Navbar = () => {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className={`hidden lg:flex items-center gap-space-lg ${language === 'ar' ? 'flex-row-reverse space-x-reverse' : ''}`}>
+        <nav className="hidden lg:flex items-center gap-space-lg">
           {navLinks.map((link) => (
             <div key={link.href} className="relative group">
               {link.dropdown ? (
                 <div className={`flex cursor-pointer items-center gap-1 py-space-xs font-label-lg text-label-lg transition-colors duration-300 ${navLinkClass}`}>
-                  <span>{link.label}</span>
+                  <Link href={link.href} className="hover:underline underline-offset-4">
+                    {link.label}
+                  </Link>
                   <FiChevronDown className="h-4 w-4 transition-transform group-hover:rotate-180" />
-                  
+
                   {/* Dropdown Menu */}
                   <div className={`invisible absolute top-full mt-2 w-56 translate-y-2 overflow-hidden rounded-2xl bg-surface-container-lowest border border-outline-variant/30 shadow-xl opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 ${language === 'ar' ? 'right-0' : 'left-0'}`}>
                     <div className="flex flex-col py-2">
@@ -156,7 +181,7 @@ const Navbar = () => {
           >
             <FiGlobe className="h-5 w-5" />
           </button>
-          
+
           <button
             onClick={toggleTheme}
             className={`flex h-10 w-10 items-center justify-center rounded-lg transition-colors duration-300 ${actionButtonClass}`}
@@ -167,7 +192,7 @@ const Navbar = () => {
 
           <Link
             href="/contact"
-            className="hidden sm:inline-flex items-center justify-center rounded-lg bg-primary-container px-space-lg py-space-sm font-label-lg text-label-lg text-on-primary transition-all duration-200 hover:bg-primary hover:shadow-md"
+            className="hidden sm:inline-flex items-center justify-center rounded-full bg-secondary px-6 py-2.5 font-label-lg text-sm text-on-secondary font-bold transition-all duration-200 hover:bg-secondary/90 hover:shadow-md shadow-sm"
           >
             {t.homePage.shopNow.replace(' ->', '').replace('->', '')}
           </Link>
@@ -195,7 +220,7 @@ const Navbar = () => {
           >
             <div className="flex flex-col px-8 pt-4 pb-32 h-full overflow-y-auto">
               {navLinks.map((link, idx) => (
-                <motion.div 
+                <motion.div
                   key={link.href}
                   initial={{ opacity: 0, x: language === 'ar' ? 20 : -20 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -244,8 +269,8 @@ const Navbar = () => {
                   )}
                 </motion.div>
               ))}
-              
-              <motion.div 
+
+              <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}

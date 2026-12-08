@@ -3,33 +3,26 @@ import Layout from '@/components/Layout';
 import { FadeIn, StaggerGrid, StaggerItem, motion, AnimatePresence } from '@/components/Motion';
 import { useAppStore } from '@/store';
 import { translations } from '@/lib/translations';
-import api, { getAssetUrl } from '@/lib/api';
+import { getAssetUrl } from '@/lib/api';
 import { FiAward, FiRefreshCw, FiX, FiExternalLink, FiCalendar, FiDownload, FiCheckCircle, FiShield, FiGlobe, FiHeart, FiStar } from 'react-icons/fi';
-
-interface Certificate {
-  id: number | string;
-  title_en: string;
-  title_ar: string;
-  description_en: string;
-  description_ar: string;
-  image: string | null;
-  file: string | null;
-  issuer: string | null;
-  issued_date: string | null;
-}
+import { useApi, Certificate } from '@/hooks/useApi';
 
 const Certificates = () => {
   const { language } = useAppStore();
   const t = translations[language];
   const page = t.certificatesPage;
-  const [certificates, setCertificates] = useState<Certificate[]>([]);
+
+  const { certificates, loading: apiLoading, errors, fetchCertificates } = useApi();
+  const loading = apiLoading.certificates;
+  const error = errors.certificates;
+
   const [selected, setSelected] = useState<Certificate | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
 
   useEffect(() => {
-    fetchCertificates();
-  }, []);
+    if (certificates.length === 0) {
+      fetchCertificates();
+    }
+  }, [certificates.length]);
 
   useEffect(() => {
     if (selected) {
@@ -39,20 +32,6 @@ const Certificates = () => {
     }
     return () => { document.body.style.overflow = ''; };
   }, [selected]);
-
-  const fetchCertificates = async () => {
-    setLoading(true);
-    setError(false);
-    try {
-      const response = await api.get('/certificates');
-      const data = response.data?.data || response.data || [];
-      setCertificates(Array.isArray(data) ? data.map((item: any) => item ? { ...item, id: item.id ?? item._id } : null).filter(Boolean) : []);
-    } catch (error) {
-      setError(true);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const formatDate = (dateStr: string | null) => {
     if (!dateStr) return null;
@@ -66,11 +45,11 @@ const Certificates = () => {
   return (
     <Layout title={t.certificates.title}>
       <div className={`w-full bg-background min-h-screen ${language === 'ar' ? 'rtl' : ''}`}>
-        
+
         {/* Hero Section */}
         <section className="relative overflow-hidden bg-black pt-32 pb-20 lg:pt-48 lg:pb-32">
           <img src="/images/breadcrumb.jpg" alt="Certificates" className="absolute inset-0 h-full w-full object-cover opacity-50" />
-          
+
           <FadeIn className="max-w-[1360px] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin relative z-10 text-center text-white">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-sm bg-white/10 text-white font-label-sm text-xs uppercase tracking-[0.2em] mb-6 border border-white/20">
               <span className="w-1.5 h-1.5 rounded-sm bg-secondary-fixed"></span>
@@ -109,9 +88,9 @@ const Certificates = () => {
                 const Icon = icons[i % icons.length];
                 return (
                   <FadeIn key={i} delay={i * 0.03}>
-                    <div className="group relative h-full rounded-2xl bg-surface-container-lowest p-6 flex flex-col items-center justify-center text-center shadow-sm border border-outline-variant/20 transition-all duration-500 hover:shadow-xl hover:-translate-y-2 hover:border-primary/30 overflow-hidden">
-                      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                      <div className="flex h-16 w-16 items-center justify-center rounded-[1.25rem] bg-primary-container text-on-primary mb-4 group-hover:bg-primary group-hover:text-white group-hover:scale-110 transition-all duration-500 shadow-sm relative z-10">
+                    <div className="group relative h-full rounded-3xl glass-card p-6 flex flex-col items-center justify-center text-center transition-all duration-500 hover:-translate-y-2 overflow-hidden">
+                      <div className="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-secondary/15 text-secondary mb-4 group-hover:bg-secondary group-hover:text-on-secondary group-hover:scale-110 transition-all duration-500 shadow-sm relative z-10 border border-secondary/20">
                         <Icon className="text-2xl" />
                       </div>
                       <span className="font-label-md text-sm text-primary font-bold relative z-10 group-hover:text-secondary transition-colors duration-300">
@@ -160,7 +139,7 @@ const Certificates = () => {
                 <p className="font-body-md text-body-md text-on-surface-variant mb-space-lg leading-relaxed">
                   {language === 'en' ? 'Unable to load certificates. Please try again.' : 'تعذر تحميل الشهادات. يرجى المحاولة مرة أخرى.'}
                 </p>
-                <button onClick={fetchCertificates} className="inline-flex items-center gap-2 px-space-lg py-3 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-colors">
+                <button onClick={fetchCertificates} className="inline-flex items-center gap-2 px-space-lg py-3 rounded-xl bg-primary text-on-primary font-label-md text-label-md hover:bg-primary/90 transition-colors">
                   <FiRefreshCw className="w-4 h-4" />
                   {language === 'en' ? 'Retry' : 'إعادة المحاولة'}
                 </button>
@@ -178,9 +157,9 @@ const Certificates = () => {
                   <StaggerItem key={cert.id}>
                     <button
                       onClick={() => setSelected(cert)}
-                      className="w-full text-left group h-full block"
+                      className="w-full text-start group h-full block"
                     >
-                      <div className="bg-surface-container-lowest h-full rounded-3xl overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-xl border border-outline-variant/30 hover:border-primary/40 flex flex-col relative shadow-sm group">
+                      <div className="glass-card h-full rounded-3xl overflow-hidden transition-all duration-300 hover:-translate-y-2 flex flex-col relative group">
                         <div className="h-64 bg-surface-container flex items-center justify-center relative overflow-hidden border-b border-outline-variant/20">
                           {cert.image ? (
                             <img
@@ -191,7 +170,7 @@ const Certificates = () => {
                           ) : (
                             <FiAward className="w-16 h-16 text-outline-variant/50 group-hover:text-primary transition-colors duration-300" />
                           )}
-                          
+
                           <div className="absolute inset-0 bg-primary/80 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 cursor-pointer" onClick={() => setSelected(cert)}>
                             <span className="inline-flex items-center gap-3 px-6 py-3 bg-surface-container-lowest text-primary font-bold text-sm rounded-full shadow-lg transition-transform duration-300 hover:scale-105">
                               <FiExternalLink className="text-lg" />
@@ -199,7 +178,7 @@ const Certificates = () => {
                             </span>
                           </div>
                         </div>
-                        
+
                         <div className="p-8 flex flex-col flex-grow relative z-10">
                           <h3 className="font-headline-sm text-2xl font-bold text-on-surface mb-3 transition-colors duration-200 group-hover:text-primary">
                             {language === 'en' ? cert.title_en : cert.title_ar}
@@ -245,11 +224,12 @@ const Certificates = () => {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 10 }}
                 transition={{ duration: 0.3 }}
-                className="relative w-full max-w-5xl max-h-[90vh] overflow-hidden bg-surface-container-lowest rounded-[2rem] lg:rounded-[3rem] shadow-2xl flex flex-col md:flex-row border border-outline-variant/20"
+                className="relative w-full max-w-5xl max-h-[90vh] overflow-hidden glass-panel rounded-[2rem] lg:rounded-[3rem] flex flex-col md:flex-row"
               >
                 <button
                   onClick={() => setSelected(null)}
-                  className="absolute top-4 right-4 lg:top-6 lg:right-6 z-20 w-12 h-12 rounded-full bg-surface-container-highest text-on-surface flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors shadow-lg"
+                  aria-label="Close modal"
+                  className={`absolute top-4 lg:top-6 z-20 w-12 h-12 rounded-full bg-surface-container-highest text-on-surface flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors shadow-lg ${language === 'ar' ? 'left-4 lg:left-6' : 'right-4 lg:right-6'}`}
                 >
                   <FiX className="w-5 h-5" />
                 </button>
@@ -305,7 +285,7 @@ const Certificates = () => {
                         href={getAssetUrl(selected.file)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group inline-flex items-center justify-center gap-3 w-full rounded-2xl bg-primary px-8 py-4 font-bold text-on-primary transition-colors hover:bg-primary-container hover:text-primary"
+                        className="group inline-flex items-center justify-center gap-3 w-full rounded-2xl bg-primary px-8 py-4 font-bold text-on-primary transition-colors hover:bg-primary/90 shadow-sm"
                       >
                         <FiDownload className="text-xl" />
                         {language === 'en' ? 'Download Certificate PDF' : 'تحميل الشهادة'}

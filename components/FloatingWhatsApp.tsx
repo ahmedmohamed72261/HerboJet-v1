@@ -7,8 +7,8 @@ const WHATSAPP_PHONE = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '201553190955'
 export default function FloatingWhatsApp() {
   const { language } = useAppStore();
   const WHATSAPP_MESSAGE = language === 'en'
-    ? 'Hello Organic Herbs Co., I am interested in your premium herbs and spices products. Could you please share your catalog and wholesale pricing? Thank you.'
-    : 'مرحباً شركة الأعشاب العضوية، أنا مهتم بمنتجاتكم الممتازة من الأعشاب والتوابل. هل يمكنكم مشاركة كتالوج المنتجات وأسعار الجملة؟ شكراً لكم.';
+    ? 'Hello HerboJet Botanicals Egypt, I am interested in your premium herbs and spices products. Could you please share your catalog and wholesale pricing? Thank you.'
+    : 'مرحباً هيربوجيت مصر (HerboJet)، أنا مهتم بمنتجاتكم الممتازة من الأعشاب والتوابل. هل يمكنكم مشاركة كتالوج المنتجات وأسعار الجملة؟ شكراً لكم.';
   const whatsappUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
   const positionClass = language === 'ar' ? 'left-8' : 'right-8';
 

@@ -120,7 +120,7 @@ export default function ExportPage() {
         <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
           <div className="absolute inset-0">
             <img src="/images/export/export1.jpeg" alt="" className="w-full h-full object-cover opacity-80" />
-            <div className="absolute inset-0 bg-gradient-to-b from-primary/95 via-primary/80 to-primary/95 mix-blend-multiply" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#031c11]/95 via-[#031c11]/80 to-[#031c11]/95" />
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(61,103,78,0.3),transparent_70%)]" />
           </div>
           <div className="relative z-10 max-w-[1360px] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin text-center pt-20">
@@ -158,7 +158,7 @@ export default function ExportPage() {
                     <div className="lg:sticky lg:top-32">
                       <div className="flex items-center gap-4 mb-4">
                         <div className="w-14 h-14 rounded-2xl bg-primary-container flex items-center justify-center shadow-md">
-                          <FiShield className="w-7 h-7 text-on-primary" />
+                          <FiShield className="w-7 h-7 text-on-primary-container" />
                         </div>
                         <div>
                           <span className="font-label-sm text-[11px] font-bold text-secondary uppercase tracking-[0.2em]">
@@ -175,7 +175,7 @@ export default function ExportPage() {
                     </div>
                   </div>
                   <div className="lg:col-span-8">
-                    <div className="relative bg-surface-container-lowest rounded-3xl p-8 lg:p-12 shadow-sm border border-outline-variant/20">
+                    <div className="relative glass-panel rounded-3xl p-8 lg:p-12">
                       <p className="font-body-lg text-base lg:text-lg text-on-surface-variant leading-relaxed relative z-10">
                         {isEn ? sections[0].contentEn : sections[0].contentAr}
                       </p>
@@ -221,7 +221,7 @@ export default function ExportPage() {
                   return (
                     <FadeIn key={idx} delay={idx * 0.08}>
                       <div className="relative bg-surface-container-lowest rounded-2xl p-space-lg border border-outline-variant/20 shadow-sm text-center group hover:-translate-y-1 transition-all duration-300 h-full flex flex-col items-center">
-                        <div className="w-14 h-14 rounded-xl bg-primary-container flex items-center justify-center mx-auto mb-4 shadow-sm text-on-primary">
+                        <div className="w-14 h-14 rounded-xl bg-primary-container flex items-center justify-center mx-auto mb-4 shadow-sm text-on-primary-container">
                           <Icon className="w-7 h-7" />
                         </div>
                         <h3 className="font-headline-sm text-[18px] font-bold text-primary mb-2">
@@ -257,7 +257,7 @@ export default function ExportPage() {
             <div className="max-w-5xl mx-auto">
               <FadeIn>
                 <div className="flex items-center gap-4 mb-10">
-                  <div className="w-14 h-14 rounded-2xl bg-primary-container flex items-center justify-center flex-shrink-0 text-on-primary shadow-sm">
+                  <div className="w-14 h-14 rounded-2xl bg-primary-container flex items-center justify-center flex-shrink-0 text-on-primary-container shadow-sm">
                     <FiTarget className="w-7 h-7" />
                   </div>
                   <div>
@@ -288,7 +288,7 @@ export default function ExportPage() {
                               style={{ width: `${((idx + 1) / (sections[2].steps?.length || 1)) * 100}%` }}
                             />
                           </div>
-                          <span className="font-label-md text-sm font-semibold text-primary w-24 text-right">
+                          <span className="font-label-md text-sm font-semibold text-primary w-24 text-end">
                             {isEn ? step.labelEn : step.labelAr}
                           </span>
                         </div>
@@ -380,7 +380,7 @@ export default function ExportPage() {
             <div className="max-w-5xl mx-auto">
               <FadeIn>
                 <div className="flex items-center gap-4 mb-10">
-                  <div className="w-14 h-14 rounded-2xl bg-primary-container text-on-primary flex items-center justify-center flex-shrink-0 shadow-sm">
+                  <div className="w-14 h-14 rounded-2xl bg-primary-container text-on-primary-container flex items-center justify-center flex-shrink-0 shadow-sm">
                     <FiTrendingUp className="w-7 h-7" />
                   </div>
                   <div>
@@ -402,7 +402,7 @@ export default function ExportPage() {
                   const Icon = card.icon;
                   return (
                     <FadeIn key={idx} delay={idx * 0.08}>
-                      <div className="bg-surface-container-lowest rounded-2xl p-space-lg border border-outline-variant/20 shadow-sm h-full hover:shadow-md transition-shadow">
+                      <div className="glass-card rounded-3xl p-space-lg h-full">
                         <div className="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center mb-5">
                           <Icon className="w-6 h-6 text-secondary" />
                         </div>
@@ -464,7 +464,7 @@ export default function ExportPage() {
                     </p>
                     <div className="mt-8 pt-6 border-t border-outline-variant/30 flex items-center gap-4">
                       <div className="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center">
-                        <span className="text-sm font-bold text-primary tracking-tight">OH</span>
+                        <span className="text-sm font-bold text-primary tracking-tight">HJ</span>
                       </div>
                       <div>
                         <p className="font-label-lg text-sm font-bold text-on-background">HerboJet Botanicals</p>
@@ -505,7 +505,7 @@ export default function ExportPage() {
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                     <Link
                       href="/contact"
-                      className="inline-flex items-center gap-3 bg-primary-container hover:bg-primary text-on-primary font-label-lg px-8 py-4 rounded-xl transition-all duration-300 shadow-md text-lg"
+                      className="inline-flex items-center gap-3 bg-primary hover:bg-primary/90 text-on-primary font-label-lg px-8 py-4 rounded-xl transition-all duration-300 shadow-md text-lg font-bold"
                     >
                       {isEn ? 'Contact Export Team' : 'اتصل بفريق التصدير'}
                       <FiArrowRight className={`w-5 h-5 ${!isEn ? 'rotate-180' : ''}`} />

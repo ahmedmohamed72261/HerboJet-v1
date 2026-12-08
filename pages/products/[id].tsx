@@ -6,6 +6,7 @@ import { FadeIn, StaggerGrid, StaggerItem } from '@/components/Motion';
 import { useAppStore } from '@/store';
 import { translations } from '@/lib/translations';
 import api, { getAssetUrl } from '@/lib/api';
+import { FALLBACK_PRODUCTS } from '@/lib/fallbackData';
 import { FiArrowLeft, FiCheckCircle, FiShield, FiTruck, FiMapPin, FiLayers, FiDroplet, FiAward, FiCloud, FiArchive, FiClock, FiSend } from 'react-icons/fi';
 import { GetStaticProps, GetStaticPaths } from 'next';
 
@@ -86,10 +87,10 @@ const ProductDetails = ({ product, suggestedProducts }: ProductDetailsProps) => 
           <p className="font-headline-sm text-xl font-bold text-on-surface-variant mb-6">{t.common.noData}</p>
           <button
             onClick={() => router.push('/products')}
-            className="flex items-center gap-2 px-6 py-3 bg-primary-container hover:bg-primary text-on-primary font-label-lg rounded-lg transition-colors shadow-sm"
+            className="flex items-center gap-2 px-6 py-3 bg-primary hover:bg-primary/90 text-on-primary font-label-lg rounded-xl transition-colors shadow-sm"
           >
-            <FiArrowLeft className="w-5 h-5" />
-            Back to Products
+            <FiArrowLeft className={`w-5 h-5 ${language === 'ar' ? 'rotate-180' : ''}`} />
+            {language === 'en' ? 'Back to Products' : 'العودة إلى المنتجات'}
           </button>
         </div>
       </Layout>
@@ -105,7 +106,7 @@ const ProductDetails = ({ product, suggestedProducts }: ProductDetailsProps) => 
   return (
     <Layout title={productName}>
       <div className={`w-full min-h-screen bg-background pt-24 ${language === 'ar' ? 'rtl' : ''}`}>
-        
+
         {/* Breadcrumb */}
         <div className="bg-surface border-b border-outline-variant/30 sticky top-[72px] z-40 shadow-sm">
           <div className="max-w-[1360px] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin">
@@ -127,17 +128,17 @@ const ProductDetails = ({ product, suggestedProducts }: ProductDetailsProps) => 
         <section className="py-12 lg:py-20 bg-background">
           <div className="max-w-[1360px] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-xl lg:gap-space-2xl mb-24 items-start">
-              
+
               {/* Image Section */}
               <FadeIn className="lg:col-span-5 lg:sticky lg:top-36">
                 {/* Main Image */}
-                <div className="relative rounded-3xl overflow-hidden bg-surface-container aspect-square flex items-center justify-center group shadow-md border border-outline-variant/20">
-                  <div className="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent z-10 pointer-events-none" />
+                <div className="relative rounded-3xl overflow-hidden product-stage p-6 aspect-square flex items-center justify-center group glass-card">
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/5 to-transparent z-10 pointer-events-none" />
                   {selectedImage ? (
                     <img
                       src={getAssetUrl(selectedImage)}
                       alt={productName}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="w-full h-full object-contain product-stage-img transition-transform duration-700 group-hover:scale-105"
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center bg-surface-container-highest">
@@ -160,11 +161,10 @@ const ProductDetails = ({ product, suggestedProducts }: ProductDetailsProps) => 
                   <div className="flex gap-3 mt-4 overflow-x-auto pb-2 scrollbar-hide">
                     <button
                       onClick={() => setSelectedImage(product.image)}
-                      className={`w-20 h-20 rounded-2xl overflow-hidden border-2 transition-all flex-shrink-0 ${
-                        selectedImage === product.image
+                      className={`w-20 h-20 rounded-2xl overflow-hidden border-2 transition-all flex-shrink-0 ${selectedImage === product.image
                           ? 'border-primary ring-2 ring-primary/20 shadow-sm'
                           : 'border-outline-variant/30 hover:border-primary/50'
-                      }`}
+                        }`}
                     >
                       {product.image ? (
                         <img
@@ -182,11 +182,10 @@ const ProductDetails = ({ product, suggestedProducts }: ProductDetailsProps) => 
                       <button
                         key={idx}
                         onClick={() => setSelectedImage(img)}
-                        className={`w-20 h-20 rounded-2xl overflow-hidden border-2 transition-all flex-shrink-0 ${
-                          selectedImage === img
+                        className={`w-20 h-20 rounded-2xl overflow-hidden border-2 transition-all flex-shrink-0 ${selectedImage === img
                             ? 'border-primary ring-2 ring-primary/20 shadow-sm'
                             : 'border-outline-variant/30 hover:border-primary/50'
-                        }`}
+                          }`}
                       >
                         <img
                           src={getAssetUrl(img)}
@@ -200,19 +199,19 @@ const ProductDetails = ({ product, suggestedProducts }: ProductDetailsProps) => 
 
                 {/* Trust Badges */}
                 <div className="mt-8 grid grid-cols-3 gap-3">
-                  <div className="flex flex-col items-center gap-2 p-3 rounded-2xl bg-surface-container-lowest border border-outline-variant/20 shadow-sm">
+                  <div className="glass-card flex flex-col items-center gap-2 p-3.5 rounded-2xl">
                     <FiShield className="w-5 h-5 text-secondary" />
                     <span className="font-label-sm text-[10px] font-bold text-primary uppercase tracking-wider text-center leading-tight">
                       {language === 'en' ? 'Premium Quality' : 'جودة عالية'}
                     </span>
                   </div>
-                  <div className="flex flex-col items-center gap-2 p-3 rounded-2xl bg-surface-container-lowest border border-outline-variant/20 shadow-sm">
+                  <div className="glass-card flex flex-col items-center gap-2 p-3.5 rounded-2xl">
                     <FiCheckCircle className="w-5 h-5 text-secondary" />
                     <span className="font-label-sm text-[10px] font-bold text-primary uppercase tracking-wider text-center leading-tight">
                       {language === 'en' ? 'Certified' : 'معتمد'}
                     </span>
                   </div>
-                  <div className="flex flex-col items-center gap-2 p-3 rounded-2xl bg-surface-container-lowest border border-outline-variant/20 shadow-sm">
+                  <div className="glass-card flex flex-col items-center gap-2 p-3.5 rounded-2xl">
                     <FiTruck className="w-5 h-5 text-secondary" />
                     <span className="font-label-sm text-[10px] font-bold text-primary uppercase tracking-wider text-center leading-tight">
                       {language === 'en' ? 'Worldwide Ship' : 'شحن عالمي'}
@@ -244,7 +243,7 @@ const ProductDetails = ({ product, suggestedProducts }: ProductDetailsProps) => 
                 </h1>
 
                 {/* Short Description */}
-                <p className="font-body-lg text-lg text-on-surface-variant mb-10 leading-relaxed border-l-4 border-secondary/30 pl-4 py-1 italic">
+                <p className="font-body-lg text-lg text-on-surface-variant mb-10 leading-relaxed border-s-4 border-secondary/30 ps-4 py-1 italic">
                   &ldquo;{language === 'en' ? product.short_description_en : product.short_description_ar}&rdquo;
                 </p>
 
@@ -265,7 +264,7 @@ const ProductDetails = ({ product, suggestedProducts }: ProductDetailsProps) => 
                     <span className="w-2 h-2 rounded-full bg-secondary" />
                     {language === 'en' ? 'Specifications' : 'المواصفات'}
                   </h3>
-                  <div className="rounded-2xl border border-outline-variant/30 divide-y divide-outline-variant/20 bg-surface-container-lowest shadow-sm overflow-hidden">
+                  <div className="rounded-3xl glass-panel divide-y divide-outline-variant/20 overflow-hidden">
                     {specFields.map((field) => {
                       const value = (product as any)[field.key];
                       if (!value || (Array.isArray(value) && value.length === 0)) return null;
@@ -318,7 +317,7 @@ const ProductDetails = ({ product, suggestedProducts }: ProductDetailsProps) => 
                     })()}
                     target="_blank"
                     rel="noreferrer"
-                    className="w-full py-4 px-6 bg-primary-container hover:bg-primary text-on-primary font-label-lg text-lg font-bold rounded-2xl transition-all duration-300 transform hover:scale-[1.01] shadow-md hover:shadow-lg flex items-center justify-center gap-3 border border-primary/20"
+                    className="w-full py-4 px-6 bg-primary hover:bg-primary/90 text-on-primary font-label-lg text-lg font-bold rounded-2xl transition-all duration-300 transform hover:scale-[1.01] shadow-md hover:shadow-lg flex items-center justify-center gap-3"
                   >
                     <FiTruck className="w-5 h-5" />
                     <span>{language === 'en' ? 'Request a Quote via WhatsApp' : 'طلب عرض سعر عبر واتساب'}</span>
@@ -373,9 +372,9 @@ const ProductDetails = ({ product, suggestedProducts }: ProductDetailsProps) => 
 
 export const getStaticPaths: GetStaticPaths = async () => {
   try {
-    const response = await api.get('/products?limit=1000');
+    const response = await api.get('/products?limit=1000', { timeout: 2000 });
     const products = response.data?.data || response.data || [];
-    
+
     const paths = products.map((product: Product) => ({
       params: { id: product.id.toString() },
     }));
@@ -384,42 +383,41 @@ export const getStaticPaths: GetStaticPaths = async () => {
       paths,
       fallback: 'blocking',
     };
-  } catch (error) {
-    console.error('Error fetching products for static paths:', error);
+  } catch {
+    const paths = FALLBACK_PRODUCTS.map((product) => ({
+      params: { id: product.id.toString() },
+    }));
     return {
-      paths: [],
+      paths,
       fallback: 'blocking',
     };
   }
 };
 
 export const getStaticProps: GetStaticProps<ProductDetailsProps> = async ({ params }) => {
+  const productId = params?.id?.toString();
   try {
-    const productId = params?.id;
-    
-    // Fetch main product
-    const productResponse = await api.get(`/products/${productId}`);
+    const productResponse = await api.get(`/products/${productId}`, { timeout: 2000 });
     const product = productResponse.data?.data || productResponse.data;
 
     if (!product) {
-      return { notFound: true };
+      throw new Error('Empty product response');
     }
 
-    // Fetch suggested products from same category
     let suggestedProducts: Product[] = [];
     if (product.category?.id) {
       try {
         const suggestedResponse = await api.get('/products', {
           params: { category_id: product.category.id || (product.category as any)._id },
+          timeout: 2000,
         });
         const allSuggested = suggestedResponse.data?.data || suggestedResponse.data || [];
         suggestedProducts = allSuggested.filter((p: Product) => p.id !== product.id).slice(0, 3);
-      } catch (error) {
-        console.error('Error fetching suggested products:', error);
+      } catch {
+        suggestedProducts = [];
       }
     }
 
-    // Ensure price is a number
     if (product.price) {
       product.price = Number(product.price);
     }
@@ -430,10 +428,19 @@ export const getStaticProps: GetStaticProps<ProductDetailsProps> = async ({ para
         suggestedProducts,
       },
     };
-  } catch (error) {
-    console.error('Error in getStaticProps:', error);
+  } catch {
+    const fallback = FALLBACK_PRODUCTS.find((p) => p.id.toString() === productId);
+    if (!fallback) {
+      return { notFound: true };
+    }
+    const suggestedProducts = FALLBACK_PRODUCTS.filter(
+      (p) => p.id !== fallback.id && p.category?.id === fallback.category?.id
+    ).slice(0, 3) as unknown as Product[];
     return {
-      notFound: true,
+      props: {
+        product: fallback as unknown as Product,
+        suggestedProducts,
+      },
     };
   }
 };

@@ -9,9 +9,9 @@ const api = axios.create({
 
 export const getAssetUrl = (path: string | null | undefined) => {
   if (!path) return undefined;
-  if (path.startsWith('http')) return path;
+  if (path.startsWith('http') || path.startsWith('data:') || path.startsWith('/images/')) return path;
   const baseUrl = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api').replace('/api', '');
-  return baseUrl + path;
+  return baseUrl + (path.startsWith('/') ? path : `/${path}`);
 };
 
 export default api;

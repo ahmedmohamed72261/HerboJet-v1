@@ -59,10 +59,14 @@ module.exports = {
         "surface-container-low": "var(--color-surface-container-low)"
       },
       borderRadius: {
-        "DEFAULT": "0.125rem",
-        "lg": "0.25rem",
-        "xl": "0.5rem",
-        "full": "0.75rem"
+        "DEFAULT": "0.25rem",
+        "sm": "0.125rem",
+        "md": "0.375rem",
+        "lg": "0.5rem",
+        "xl": "0.75rem",
+        "2xl": "1rem",
+        "3xl": "1.5rem",
+        "full": "9999px"
       },
       spacing: {
         "gutter-tablet": "1.25rem",
@@ -78,18 +82,21 @@ module.exports = {
         "space-sm": "0.5rem"
       },
       fontFamily: {
-        "body-lg": ["Inter"],
-        "headline-md": ["Playfair Display"],
-        "headline-lg": ["Playfair Display"],
-        "headline-sm": ["Playfair Display"],
-        "body-sm": ["Inter"],
-        "label-lg": ["Inter"],
-        "headline-lg-mobile": ["Playfair Display"],
-        "label-sm": ["Inter"],
-        "label-md": ["Inter"],
-        "body-md": ["Inter"],
-        "display-lg-mobile": ["Playfair Display"],
-        "display-lg": ["Playfair Display"]
+        "sans": ["Inter", "Cairo", "sans-serif"],
+        "serif": ["Playfair Display", "Cairo", "serif"],
+        "arabic": ["Cairo", "sans-serif"],
+        "body-lg": ["Inter", "Cairo", "sans-serif"],
+        "headline-md": ["Playfair Display", "Cairo", "serif"],
+        "headline-lg": ["Playfair Display", "Cairo", "serif"],
+        "headline-sm": ["Playfair Display", "Cairo", "serif"],
+        "body-sm": ["Inter", "Cairo", "sans-serif"],
+        "label-lg": ["Inter", "Cairo", "sans-serif"],
+        "headline-lg-mobile": ["Playfair Display", "Cairo", "serif"],
+        "label-sm": ["Inter", "Cairo", "sans-serif"],
+        "label-md": ["Inter", "Cairo", "sans-serif"],
+        "body-md": ["Inter", "Cairo", "sans-serif"],
+        "display-lg-mobile": ["Playfair Display", "Cairo", "serif"],
+        "display-lg": ["Playfair Display", "Cairo", "serif"]
       },
       fontSize: {
         "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "400" }],

@@ -104,7 +104,7 @@ export const translations = {
       testimonialsBadge: 'Global Partners',
       testimonialsTitle: 'Trusted by Industry Leaders',
       testimonialsDescription:
-        'Food manufacturers, tea blenders, and cosmetic brands across 50+ countries rely on Organic Herbs Co for consistent, premium bulk botanical supplies.',
+        'Food manufacturers, tea blenders, and cosmetic brands across 50+ countries rely on HerboJet Botanicals for consistent, premium bulk botanical supplies.',
       testimonialsItems: [
         {
           text: 'The quality of their dried herbs and spices is exceptional. Their reliable bulk supply and strict adherence to EU standards make them a valuable export partner for our manufacturing.',
@@ -112,7 +112,7 @@ export const translations = {
           role: 'Procurement Director, Food & Beverage Corp.',
         },
         {
-          text: 'We source our botanical ingredients from Organic Herbs Co. Their processing standards, traceability, and professional export handling have completely streamlined our supply chain.',
+          text: 'We source our botanical ingredients from HerboJet Botanicals. Their processing standards, traceability, and professional export handling have completely streamlined our supply chain.',
           name: 'Elena Rossi',
           role: 'Head of Sourcing, International Tea Blends',
         },
@@ -127,12 +127,12 @@ export const translations = {
           role: 'Supply Chain Manager, Global Spices',
         },
         {
-          text: 'From chamomile to basil, their agricultural network produces some of the finest botanicals in Egypt. We highly recommend Organic Herbs Co for bulk export.',
+          text: 'From chamomile to basil, their agricultural network produces some of the finest botanicals in Egypt. We highly recommend HerboJet Botanicals for bulk export.',
           name: 'Ahmed Al-Farsi',
           role: 'Import Specialist, Gulf Trading Co.',
         },
       ],
-      trustLabel: 'ORGANIC HERBS CO',
+      trustLabel: 'HERBOJET BOTANICALS',
       faqBadge: 'B2B Export FAQ',
       faqTitle: 'Frequently Asked Questions',
       faqDescription:
@@ -173,7 +173,7 @@ export const translations = {
       storyBadge: 'Company Overview',
       storyTitle: 'Leading Egypt\'s Botanical Export',
       storyDescriptionOne:
-        'Organic Herbs Co is a premier Egyptian supplier, processor, and exporter of high-quality herbs, spices, seeds, and botanical raw materials. Rooted in Egypt\'s rich agricultural history, we bridge local farming excellence with global industry demands.',
+        'HerboJet Botanicals Egypt is a premier Egyptian supplier, processor, and exporter of high-quality herbs, spices, seeds, and botanical raw materials. Rooted in Egypt\'s rich agricultural history, we bridge local farming excellence with global industry demands.',
       storyDescriptionTwo:
         'With robust processing infrastructure and a commitment to rigorous quality control, we provide reliable bulk supply to the food, tea, pharmaceutical, and cosmetic industries across international markets.',
       stats: [
@@ -191,9 +191,9 @@ export const translations = {
       valuesTitle: 'Our Values',
       valuesDescription:
         'Quality assurance, supply chain transparency, sustainable farming practices, and building long-term B2B partnerships form the foundation of our operations.',
-      whyChooseUsTitle: 'Why Choose Organic Herbs Co?',
+      whyChooseUsTitle: 'Why Choose HerboJet Botanicals?',
       whyChooseUsIntro:
-        'Organic Herbs Co is a trusted supplier and exporter of premium-quality herbs, spices, seeds, and dried flowers, serving customers across international markets. We provide both Organic and Conventional products, supported by strict quality standards, reliable sourcing, and professional export services.\n\nOur mission is to deliver safe, natural, and high-quality agricultural products while building long-term partnerships based on trust, consistency, and customer satisfaction.',
+        'HerboJet Botanicals Egypt is a trusted supplier and exporter of premium-quality herbs, spices, seeds, and dried flowers, serving customers across international markets. We provide both Organic and Conventional products, supported by strict quality standards, reliable sourcing, and professional export services.\n\nOur mission is to deliver safe, natural, and high-quality agricultural products while building long-term partnerships based on trust, consistency, and customer satisfaction.',
       whyChooseUsSections: [
         {
           title: 'Organic & Conventional Product Expertise',
@@ -217,7 +217,7 @@ export const translations = {
         },
         {
           title: 'Building Long-Term Partnerships',
-          body: 'At Organic Herbs Co, we believe that successful business is built on trust and long-term cooperation. We work closely with our customers to provide consistent quality, professional service, and reliable support that contributes to their growth and success.',
+          body: 'At HerboJet Botanicals, we believe that successful business is built on trust and long-term cooperation. We work closely with our customers to provide consistent quality, professional service, and reliable support that contributes to their growth and success.',
         },
       ],
       certifications: [
@@ -238,7 +238,7 @@ export const translations = {
         'International Shipping & Logistics Support',
       ],
       whyChooseUsClosing:
-        'At Organic Herbs Co, we believe that successful business is built on trust and long-term cooperation. We work closely with our customers to provide consistent quality, professional service, and reliable support that contributes to their growth and success.',
+        'At HerboJet Botanicals, we believe that successful business is built on trust and long-term cooperation. We work closely with our customers to provide consistent quality, professional service, and reliable support that contributes to their growth and success.',
       whyChooseUsCta: 'Choose a supplier that combines certified quality, global market expertise, reliable sourcing, and uncompromising food safety standards for Organic and Conventional Herbs, Spices, Seeds, and Dried Flowers.',
     },
     products: {
@@ -402,7 +402,7 @@ export const translations = {
       testimonialsBadge: 'شركاء عالميون',
       testimonialsTitle: 'موثوق به من قبل قادة الصناعة',
       testimonialsDescription:
-        'يعتمد مصنعو الأغذية وخلاطو الشاي وعلامات مستحضرات التجميل في أكثر من 50 دولة على Organic Herbs Co للحصول على إمدادات نباتية بالجملة متسقة وفاخرة.',
+        'يعتمد مصنعو الأغذية وخلاطو الشاي وعلامات مستحضرات التجميل في أكثر من 50 دولة على هيربوجيت مصر (HerboJet) للحصول على إمدادات نباتية بالجملة متسقة وفاخرة.',
       testimonialsItems: [
         {
           text: 'جودة أعشابهم وتوابلهم المجففة استثنائية. إمداداتهم الموثوقة بالجملة والتزامهم الصارم بمعايير الاتحاد الأوروبي يجعلهم شريك تصدير قيم لتصنيعنا.',
@@ -410,7 +410,7 @@ export const translations = {
           role: 'Procurement Director, Food & Beverage Corp.',
         },
         {
-          text: 'نحصل على مكوناتنا النباتية من Organic Herbs Co. لقد أدت معايير المعالجة وإمكانية التتبع والتعامل المهني مع التصدير إلى تبسيط سلسلة التوريد لدينا بالكامل.',
+          text: 'نحصل على مكوناتنا النباتية من هيربوجيت مصر. لقد أدت معايير المعالجة وإمكانية التتبع والتعامل المهني مع التصدير إلى تبسيط سلسلة التوريد لدينا بالكامل.',
           name: 'Elena Rossi',
           role: 'Head of Sourcing, International Tea Blends',
         },
@@ -425,12 +425,12 @@ export const translations = {
           role: 'Supply Chain Manager, Global Spices',
         },
         {
-          text: 'من البابونج إلى الريحان، تنتج شبكتهم الزراعية بعضاً من أفضل النباتات في مصر. نوصي بشدة بـ Organic Herbs Co للتصدير بالجملة.',
+          text: 'من البابونج إلى الريحان، تنتج شبكتهم الزراعية بعضاً من أفضل النباتات في مصر. نوصي بشدة بشركة هيربوجيت مصر للتصدير بالجملة.',
           name: 'Ahmed Al-Farsi',
           role: 'Import Specialist, Gulf Trading Co.',
         },
       ],
-      trustLabel: 'ORGANIC HERBS CO',
+      trustLabel: 'هيربوجيت مصر · HERBOJET',
       faqBadge: 'الأسئلة الشائعة للتصدير B2B',
       faqTitle: 'الأسئلة المتداولة',
       faqDescription:
@@ -471,7 +471,7 @@ export const translations = {
       storyBadge: 'لمحة عن الشركة',
       storyTitle: 'قيادة التصدير النباتي في مصر',
       storyDescriptionOne:
-        'Organic Herbs Co هي مورد ومعالج ومُصدر مصري رائد للأعشاب والتوابل والبذور والمواد الخام النباتية عالية الجودة. متجذرون في التاريخ الزراعي الغني لمصر، نربط التميز الزراعي المحلي بمتطلبات الصناعة العالمية.',
+        'هيربوجيت مصر (HerboJet Botanicals) هي مورد ومعالج ومُصدر مصري رائد للأعشاب والتوابل والبذور والمواد الخام النباتية عالية الجودة. متجذرون في التاريخ الزراعي الغني لمصر، نربط التميز الزراعي المحلي بمتطلبات الصناعة العالمية.',
       storyDescriptionTwo:
         'بفضل البنية التحتية القوية للمعالجة والالتزام بمراقبة الجودة الصارمة، نوفر إمدادات موثوقة بالجملة لصناعات الأغذية والشاي والأدوية ومستحضرات التجميل عبر الأسواق الدولية.',
       stats: [
@@ -489,9 +489,9 @@ export const translations = {
       valuesTitle: 'قيمنا',
       valuesDescription:
         'ضمان الجودة، شفافية سلسلة التوريد، الممارسات الزراعية المستدامة، وبناء شراكات B2B طويلة الأجل تشكل أساس عملياتنا.',
-      whyChooseUsTitle: 'لماذا تختار Organic Herbs Co؟',
+      whyChooseUsTitle: 'لماذا تختار هيربوجيت مصر (HerboJet)؟',
       whyChooseUsIntro:
-        'Organic Herbs Co هي مورد ومُصدر موثوق للأعشاب والتوابل والبذور والزهور المجففة عالية الجودة، تخدم العملاء عبر الأسواق الدولية. نحن نقدم كلاً من المنتجات العضوية والتقليدية، مدعومة بمعايير جودة صارمة، ومصادر موثوقة، وخدمات تصدير احترافية.\n\nمهمتنا هي تقديم منتجات زراعية آمنة وطبيعية وعالية الجودة مع بناء شراكات طويلة الأجل قائمة على الثقة والاتساق ورضا العملاء.',
+        'هيربوجيت مصر (HerboJet Botanicals) هي مورد ومُصدر موثوق للأعشاب والتوابل والبذور والزهور المجففة عالية الجودة، تخدم العملاء عبر الأسواق الدولية. نحن نقدم كلاً من المنتجات العضوية والتقليدية، مدعومة بمعايير جودة صارمة، ومصادر موثوقة، وخدمات تصدير احترافية.\n\nمهمتنا هي تقديم منتجات زراعية آمنة وطبيعية وعالية الجودة مع بناء شراكات طويلة الأجل قائمة على الثقة والاتساق ورضا العملاء.',
       whyChooseUsSections: [
         {
           title: 'خبرة في المنتجات العضوية والتقليدية',
@@ -503,7 +503,7 @@ export const translations = {
         },
         {
           title: 'إمكانية التتبع الكاملة وضمان الجودة',
-          body: 'نحافظ على إمكانية التتبع الكامل للمنتجات وإجراءات ضمان الجودة الصارمة throughout سلسلة التوريد، مما يضمن الاتساق والشفافية والثقة في كل شحنة نسلمها.',
+          body: 'نحافظ على إمكانية التتبع الكامل للمنتجات وإجراءات ضمان الجودة الصارمة عبر كامل سلسلة التوريد، مما يضمن الاتساق والشفافية والثقة في كل شحنة نسلمها.',
         },
         {
           title: 'سلسلة توريد عالمية موثوقة',
@@ -515,7 +515,7 @@ export const translations = {
         },
         {
           title: 'بناء شراكات طويلة الأجل',
-          body: 'في Organic Herbs Co، نؤمن بأن الأعمال الناجحة تُبنى على الثقة والتعاون طويل الأجل. نحن نعمل عن كثب مع عملائنا لتوفير جودة متسقة وخدمة احترافية ودعم موثوق يساهم في نموهم ونجاحهم.',
+          body: 'في هيربوجيت مصر (HerboJet)، نؤمن بأن الأعمال الناجحة تُبنى على الثقة والتعاون طويل الأجل. نحن نعمل عن كثب مع عملائنا لتوفير جودة متسقة وخدمة احترافية ودعم موثوق يساهم في نموهم ونجاحهم.',
         },
       ],
       certifications: [
@@ -536,7 +536,7 @@ export const translations = {
         'دعم الشحن والخدمات اللوجستية الدولية',
       ],
       whyChooseUsClosing:
-        'في Organic Herbs Co، نؤمن بأن الأعمال الناجحة تُبنى على الثقة والتعاون طويل الأجل. نحن نعمل عن كثب مع عملائنا لتوفير جودة متسقة وخدمة احترافية ودعم موثوق يساهم في نموهم ونجاحهم.',
+        'في هيربوجيت مصر (HerboJet)، نؤمن بأن الأعمال الناجحة تُبنى على الثقة والتعاون طويل الأجل. نحن نعمل عن كثب مع عملائنا لتوفير جودة متسقة وخدمة احترافية ودعم موثوق يساهم في نموهم ونجاحهم.',
       whyChooseUsCta: 'اختر مورداً يجمع بين الجودة المعتمدة، وخبرة السوق العالمية، والتوريد الموثوق، ومعايير سلامة الأغذية التي لا هوادة فيها للأعشاب والتوابل والبذور والزهور المجففة العضوية والتقليدية.',
     },
     products: {

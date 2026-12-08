@@ -7,6 +7,7 @@ import { Toaster } from 'react-hot-toast';
 import { useAppStore } from '@/store';
 import AppLoading from '@/components/AppLoading';
 import ErrorBoundary from '@/components/ErrorBoundary';
+import { ApiProvider } from '@/context/ApiContext';
 
 export default function App({ Component, pageProps }: AppProps) {
   const { theme, language } = useAppStore();
@@ -48,7 +49,7 @@ export default function App({ Component, pageProps }: AppProps) {
   }, []);
 
   return (
-    <>
+    <ApiProvider>
       <AppLoading show={routeLoading || initialLoad} />
       <ErrorBoundary>
       <AnimatePresence mode="wait" initial={false}>
@@ -65,6 +66,6 @@ export default function App({ Component, pageProps }: AppProps) {
       </AnimatePresence>
       </ErrorBoundary>
       <Toaster position={language === 'ar' ? 'top-left' : 'top-right'} />
-    </>
+    </ApiProvider>
   );
 }

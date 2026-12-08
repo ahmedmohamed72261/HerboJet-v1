@@ -13,16 +13,16 @@ interface LayoutProps {
 }
 
 const Layout = ({ children, title, description }: LayoutProps) => {
-  const defaultTitle = 'Organic Herbs Co — Premium Egyptian Herbs, Spices & Seeds Exporter';
+  const defaultTitle = 'HerboJet — Premium Egyptian Herbs, Spices & Seeds Exporter';
   const defaultDescription = 'Leading Egyptian exporter of premium herbs, spices, seeds, dried flowers & botanical raw materials. HACCP certified. Serving 50+ countries worldwide.';
 
   return (
     <>
       <Head>
-        <title>{title ? `${title} | Organic Herbs Co` : defaultTitle}</title>
+        <title>{title ? `${title} | HerboJet` : defaultTitle}</title>
         <meta name="description" content={description || defaultDescription} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" href="/images/category/Herbs.png" />
       </Head>
       <div className="min-h-screen flex flex-col font-body-md bg-background text-on-surface selection:bg-secondary-fixed selection:text-on-secondary-fixed">
         <Navbar />

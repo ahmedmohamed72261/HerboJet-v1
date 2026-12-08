@@ -63,7 +63,7 @@ const About = () => {
                   {page.storyDescriptionTwo}
                 </p>
                 <div className="pt-4">
-                  <Link href="/products" className="group inline-flex items-center gap-3 px-8 py-4 bg-primary text-white font-bold text-sm hover:bg-primary-container hover:text-primary transition-colors border border-outline-variant">
+                  <Link href="/products" className="group inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-primary text-on-primary font-bold text-sm hover:bg-primary/90 transition-all shadow-md">
                     <span>{language === 'en' ? 'Explore Our Products' : 'استكشف منتجاتنا'}</span>
                     <FiArrowRight className={`text-lg transition-transform ${language === 'ar' ? 'rotate-180 group-hover:-translate-x-1' : 'group-hover:translate-x-1'}`} />
                   </Link>
@@ -90,12 +90,12 @@ const About = () => {
               {page.whyChooseUsIntro}
             </div>
 
-            <div className="flex flex-col gap-8">
+            <div className="flex flex-col gap-6">
               {page.whyChooseUsSections.map((section, i) => (
-                <div key={i} className="group bg-surface-container-lowest p-8 md:p-10 rounded-3xl shadow-sm hover:shadow-2xl transition-all duration-300 border border-outline-variant/30 hover:border-primary/50 relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2 group-hover:bg-primary/10 transition-colors duration-500 pointer-events-none"></div>
-                  <h3 className="font-headline-sm text-2xl font-bold text-on-surface mb-4 flex items-center gap-4 relative z-10 transition-colors group-hover:text-primary">
-                    <span className="w-12 h-12 bg-surface-container text-on-surface group-hover:bg-primary group-hover:text-on-primary transition-colors duration-300 flex items-center justify-center font-mono text-lg shrink-0 rounded-2xl border border-outline-variant/30 group-hover:border-primary">
+                <div key={i} className="group glass-card p-8 md:p-10 rounded-3xl relative overflow-hidden">
+                  <div className="absolute top-0 right-0 w-64 h-64 bg-secondary/8 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2 group-hover:bg-secondary/15 transition-colors duration-500 pointer-events-none"></div>
+                  <h3 className="font-serif text-2xl font-bold text-on-surface mb-4 flex items-center gap-4 relative z-10 transition-colors group-hover:text-secondary">
+                    <span className="w-12 h-12 bg-surface-container text-secondary group-hover:bg-secondary group-hover:text-on-secondary transition-colors duration-300 flex items-center justify-center font-sans font-bold text-lg shrink-0 rounded-2xl border border-outline-variant/40 group-hover:border-secondary shadow-sm">
                       0{i + 1}
                     </span>
                     {section.title}
@@ -129,7 +129,7 @@ const About = () => {
               ))}
             </div>
 
-            <div className="mt-16 p-10 bg-black text-white shadow-xl text-center relative overflow-hidden border border-outline-variant">
+            <div className="mt-16 p-10 bg-[#041f14] text-white rounded-3xl shadow-xl text-center relative overflow-hidden border border-outline-variant/40">
               <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4"></div>
               <p className="font-headline-sm text-2xl font-bold leading-relaxed relative z-10 text-white">
                 "{page.whyChooseUsCta}"
@@ -142,13 +142,13 @@ const About = () => {
         </section>
 
         {/* Stats Section */}
-        <section className="py-24 bg-black text-white relative overflow-hidden border-y border-outline-variant">
-          <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'radial-gradient(circle at center, var(--tw-colors-primary) 0%, transparent 70%)' }}></div>
+        <section className="py-24 bg-[#02120b] text-white relative overflow-hidden border-y border-outline-variant/30">
+          <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'radial-gradient(circle at center, var(--color-primary) 0%, transparent 70%)' }}></div>
           <div className="max-w-[1360px] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin relative z-10">
             <FadeIn className="grid grid-cols-2 md:grid-cols-4 gap-12 text-center divide-x divide-white/10">
               {stats.map((stat, index) => (
                 <div key={index} className="flex flex-col items-center gap-3 group px-4">
-                  <div className="font-headline-lg text-[56px] lg:text-[72px] font-black text-transparent bg-clip-text bg-gradient-to-r from-primary to-white mb-1 drop-shadow-sm group-hover:scale-110 transition-transform duration-500">
+                  <div className="font-headline-lg text-[56px] lg:text-[72px] font-black text-transparent bg-clip-text bg-gradient-to-r from-[#e07d3c] to-[#f3efe6] mb-1 drop-shadow-sm group-hover:scale-110 transition-transform duration-500">
                     {stat.number}
                   </div>
                   <div className="font-label-md text-xs text-white/80 uppercase tracking-[0.2em] font-bold group-hover:text-white transition-colors">
@@ -175,12 +175,12 @@ const About = () => {
             
             <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <StaggerItem>
-                <div className="bg-surface-container-lowest p-10 rounded-3xl shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 group border border-outline-variant/30 hover:border-primary/50 flex flex-col items-start h-full relative overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                  <div className="w-16 h-16 bg-surface-container border border-outline-variant/50 rounded-2xl text-on-surface mb-8 flex items-center justify-center group-hover:bg-primary group-hover:border-primary group-hover:text-on-primary transition-all duration-300 shadow-sm relative z-10">
+                <div className="glass-card p-10 rounded-3xl hover:-translate-y-2 group flex flex-col items-start h-full relative overflow-hidden">
+                  <div className="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                  <div className="w-16 h-16 bg-surface-container border border-outline-variant/50 rounded-2xl text-secondary mb-8 flex items-center justify-center group-hover:bg-secondary group-hover:border-secondary group-hover:text-on-secondary transition-all duration-300 shadow-sm relative z-10">
                     <FiTarget className="w-6 h-6" />
                   </div>
-                  <h3 className="font-headline-sm text-2xl font-bold text-on-surface mb-4 relative z-10 group-hover:text-primary transition-colors">
+                  <h3 className="font-serif text-2xl font-bold text-on-surface mb-4 relative z-10 group-hover:text-secondary transition-colors">
                     {t.about.mission}
                   </h3>
                   <p className="font-body-md text-sm text-on-surface-variant leading-relaxed flex-grow relative z-10">
@@ -190,12 +190,12 @@ const About = () => {
               </StaggerItem>
               
               <StaggerItem>
-                <div className="bg-white p-10 rounded-sm shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 group border border-outline-variant hover:border-primary flex flex-col items-start h-full relative overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                  <div className="w-16 h-16 bg-surface border border-outline-variant text-on-surface mb-8 flex items-center justify-center group-hover:bg-primary group-hover:border-primary group-hover:text-white transition-all duration-300 shadow-sm relative z-10">
+                <div className="glass-card p-10 rounded-3xl hover:-translate-y-2 group flex flex-col items-start h-full relative overflow-hidden">
+                  <div className="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                  <div className="w-16 h-16 bg-surface-container border border-outline-variant/50 rounded-2xl text-secondary mb-8 flex items-center justify-center group-hover:bg-secondary group-hover:border-secondary group-hover:text-on-secondary transition-all duration-300 shadow-sm relative z-10">
                     <FiEye className="w-6 h-6" />
                   </div>
-                  <h3 className="font-headline-sm text-2xl font-bold text-on-surface mb-4 relative z-10 group-hover:text-primary transition-colors">
+                  <h3 className="font-serif text-2xl font-bold text-on-surface mb-4 relative z-10 group-hover:text-secondary transition-colors">
                     {t.about.vision}
                   </h3>
                   <p className="font-body-md text-sm text-on-surface-variant leading-relaxed flex-grow relative z-10">
@@ -205,9 +205,9 @@ const About = () => {
               </StaggerItem>
               
               <StaggerItem>
-                <div className="bg-white p-10 rounded-sm shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 group border border-outline-variant hover:border-primary flex flex-col items-start h-full relative overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                  <div className="w-16 h-16 bg-surface border border-outline-variant text-on-surface mb-8 flex items-center justify-center group-hover:bg-primary group-hover:border-primary group-hover:text-white transition-all duration-300 shadow-sm relative z-10">
+                <div className="glass-card p-10 rounded-3xl hover:-translate-y-2 group flex flex-col items-start h-full relative overflow-hidden">
+                  <div className="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                  <div className="w-16 h-16 bg-surface-container border border-outline-variant/50 rounded-2xl text-secondary mb-8 flex items-center justify-center group-hover:bg-secondary group-hover:border-secondary group-hover:text-on-secondary transition-all duration-300 shadow-sm relative z-10">
                     <FiHeart className="w-6 h-6" />
                   </div>
                   <h3 className="font-headline-sm text-2xl font-bold text-on-surface mb-4 relative z-10 group-hover:text-primary transition-colors">

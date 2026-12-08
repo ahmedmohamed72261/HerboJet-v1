@@ -8,25 +8,21 @@ import toast from 'react-hot-toast';
 import { FiMail, FiPhone, FiMapPin, FiSend, FiCheckCircle, FiClock, FiShield, FiFileText } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 import Link from 'next/link';
-
-interface ExportCountry {
-  _id: string;
-  name_en: string;
-  name_ar: string;
-  flag: string | null;
-  display_order: number;
-}
+import { useApi, ExportCountry } from '@/hooks/useApi';
 
 const Contact = () => {
   const { language } = useAppStore();
   const t = translations[language];
   const page = t.contactPage;
   const [loading, setLoading] = useState(false);
-  const [countries, setCountries] = useState<ExportCountry[]>([]);
+
+  const { exportCountries: countries, fetchExportCountries } = useApi();
 
   useEffect(() => {
-    api.get('/export-countries').then(r => setCountries(r.data || [])).catch(() => {});
-  }, []);
+    if (countries.length === 0) {
+      fetchExportCountries();
+    }
+  }, [countries.length]);
 
   const [formData, setFormData] = useState({
     name: '',
@@ -66,11 +62,11 @@ const Contact = () => {
   return (
     <Layout title={t.contact.title}>
       <div className={`w-full bg-background min-h-screen ${language === 'ar' ? 'rtl' : ''}`}>
-        
+
         {/* Top Page Header & Context Breadcrumb */}
         <section className="relative w-full bg-black py-20 lg:py-32 pt-32 lg:pt-48 overflow-hidden">
           <img src="/images/breadcrumb.jpg" alt="Contact Us" className="absolute inset-0 h-full w-full object-cover opacity-50" />
-          
+
           <div className="max-w-[1360px] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin relative z-10">
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 mb-6 text-white/80">
               <Link href="/" className="font-label-md text-sm hover:text-white transition-colors flex items-center gap-1 font-bold">
@@ -133,7 +129,7 @@ const Contact = () => {
                   {t.exportCountries.subtitle}
                 </p>
               </div>
-              
+
               <StaggerGrid className="flex flex-wrap justify-center gap-6 md:gap-10">
                 {countries.map((country) => (
                   <StaggerItem key={country._id}>
@@ -167,10 +163,10 @@ const Contact = () => {
         <section className="w-full py-24 bg-background">
           <div className="max-w-[1360px] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-              
+
               {/* LEFT COLUMN: Contact Form (~65% / 8 cols) */}
               <div className="lg:col-span-8 flex flex-col gap-8">
-                <div className="bg-surface-container-lowest rounded-3xl shadow-sm p-8 sm:p-12 border border-outline-variant/30">
+                <div className="glass-panel rounded-3xl p-8 sm:p-12">
                   <div className="mb-10">
                     <h2 className="font-headline-lg text-4xl text-primary mb-4 font-bold">
                       {t.contact.sendMessage}
@@ -198,7 +194,7 @@ const Contact = () => {
                           placeholder={language === 'en' ? 'e.g. Dr. Markus Weber' : 'د. ماركوس ويبر'}
                         />
                       </div>
-                      
+
                       <div className="flex flex-col gap-1.5">
                         <label className="font-label-md text-sm text-on-surface font-bold">
                           {t.contact.email} *
@@ -232,7 +228,7 @@ const Contact = () => {
                           placeholder={language === 'en' ? '+1 234 567 890' : '+٢٠١٠٠٠٠٠٠٠٠'}
                         />
                       </div>
-                      
+
                       <div className="flex flex-col gap-1.5">
                         <label className="font-label-md text-sm text-on-surface font-bold">
                           {t.contact.subject}
@@ -267,12 +263,12 @@ const Contact = () => {
                       <button
                         type="submit"
                         disabled={loading}
-                        className="w-full sm:w-auto px-8 py-4 rounded-full bg-primary text-on-primary hover:bg-primary-container hover:text-primary border border-transparent hover:border-primary/20 font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-sm disabled:opacity-70 disabled:cursor-not-allowed"
+                        className="w-full sm:w-auto px-9 py-4 rounded-full bg-secondary text-on-secondary hover:bg-secondary/90 font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-md shadow-secondary/20 disabled:opacity-70 disabled:cursor-not-allowed"
                       >
                         <span>{loading ? t.common.loading : t.contact.sendMessage}</span>
                         {!loading && <FiSend className="text-lg" />}
                       </button>
-                      
+
                       <div className="flex items-center gap-2 px-5 py-3 rounded-2xl bg-surface-container border border-outline-variant/30 text-on-surface-variant">
                         <FiShield className="text-secondary text-base" />
                         <span className="font-body-sm text-[12px] font-medium">
@@ -286,13 +282,13 @@ const Contact = () => {
 
               {/* RIGHT COLUMN: Commercial Desk Information (~35% / 4 cols) */}
               <div className="lg:col-span-4 flex flex-col gap-space-lg">
-                
+
                 {/* Facility & Export Hub Card */}
-                <div className="bg-surface-container-lowest rounded-3xl shadow-sm overflow-hidden flex flex-col border border-outline-variant/30">
+                <div className="glass-panel rounded-3xl overflow-hidden flex flex-col">
                   <div className="relative h-48 w-full bg-surface-container overflow-hidden border-b border-outline-variant/20">
-                    <img 
-                      alt="HerboJet Facility" 
-                      className="w-full h-full object-cover grayscale" 
+                    <img
+                      alt="HerboJet Facility"
+                      className="w-full h-full object-cover grayscale"
                       src="/images/lab.jpg"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent flex items-end p-6">
@@ -306,7 +302,7 @@ const Contact = () => {
                       </div>
                     </div>
                   </div>
-                  
+
                   <div className="p-6 flex flex-col gap-6">
                     {/* Direct Contact Channels */}
                     <div className="flex flex-col gap-3">
@@ -356,18 +352,18 @@ const Contact = () => {
                 </div>
 
                 {/* Quality Badges */}
-                <div className="bg-primary text-on-primary rounded-3xl shadow-sm p-8 flex flex-col gap-4 border border-outline-variant/20 relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
-                  <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/20 text-white font-label-sm text-[10px] font-bold uppercase tracking-[0.2em] mb-2 w-fit border border-white/10 backdrop-blur-sm relative z-10">
+                <div className="bg-[#11231b] text-white rounded-3xl shadow-lg p-8 flex flex-col gap-4 border border-secondary/30 relative overflow-hidden">
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-secondary/15 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+                  <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 text-[#f7ba88] font-label-sm text-[10px] font-bold uppercase tracking-[0.2em] mb-2 w-fit border border-white/15 backdrop-blur-sm relative z-10">
                     <FiCheckCircle className="text-sm" />
                     {language === 'en' ? 'Quality Commitment' : 'التزام الجودة'}
                   </div>
-                  <h3 className="font-headline-sm text-2xl text-white mb-2 font-bold relative z-10">
+                  <h3 className="font-serif text-2xl text-white mb-2 font-bold relative z-10">
                     {language === 'en' ? 'Global Importer Protection' : 'حماية المستورد العالمي'}
                   </h3>
                   <div className="flex flex-wrap gap-2 mt-2 relative z-10">
                     {['ISO 22000', 'HACCP', 'FSSC 22000', 'Organic', 'FSMA'].map((badge) => (
-                      <span key={badge} className="font-label-md text-xs font-bold text-primary bg-surface-container-lowest px-4 py-2 rounded-full shadow-sm">
+                      <span key={badge} className="font-label-md text-xs font-bold text-[#f3efe6] bg-white/10 border border-white/15 px-4 py-2 rounded-full shadow-sm">
                         {badge}
                       </span>
                     ))}

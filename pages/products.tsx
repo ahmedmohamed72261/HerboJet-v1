@@ -5,98 +5,105 @@ import { FadeIn, StaggerGrid, StaggerItem } from '@/components/Motion';
 import ProductCard from '@/components/ProductCard';
 import { useAppStore } from '@/store';
 import { translations } from '@/lib/translations';
-import api from '@/lib/api';
 import { FiPackage, FiRefreshCw, FiSearch, FiFilter } from 'react-icons/fi';
-
-interface Product {
-  id: number | string;
-  name_en: string;
-  name_ar: string;
-  short_description_en: string;
-  short_description_ar: string;
-  description_en: string;
-  description_ar: string;
-  image: string | null;
-  category: {
-    id: number | string;
-    name_en: string;
-    name_ar: string;
-  };
-}
-
-interface Category {
-  id: number | string;
-  name_en: string;
-  name_ar: string;
-  slug: string;
-  order?: number;
-}
+import { useApi, Product, Category } from '@/hooks/useApi';
+import api from '@/lib/api';
+import { FALLBACK_PRODUCTS } from '@/lib/fallbackData';
 
 const Products = () => {
   const { language } = useAppStore();
   const router = useRouter();
   const t = translations[language];
   const page = t.productsPage;
+
+  const { categories, loading: apiLoading, errors, fetchCategories } = useApi();
+
   const [products, setProducts] = useState<Product[]>([]);
-  const [categories, setCategories] = useState<Category[]>([]);
+  const [loadingProducts, setLoadingProducts] = useState(false);
+  const [errorProducts, setErrorProducts] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const filteredProducts = products.filter((product) => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      product.name_en.toLowerCase().includes(q) ||
+      product.name_ar.toLowerCase().includes(q) ||
+      product.short_description_en?.toLowerCase().includes(q) ||
+      product.short_description_ar?.toLowerCase().includes(q)
+    );
+  });
+
+  const loading = apiLoading.categories || loadingProducts;
+  const error = errors.categories || errorProducts;
 
   useEffect(() => {
     if (!router.isReady) return;
     const cat = router.query.category as string;
     if (cat) {
-      setSelectedCategory(cat);
+      const matchedCat = categories.find((c) => c.slug === cat || c.id.toString() === cat);
+      setSelectedCategory(matchedCat ? matchedCat.id.toString() : cat);
     } else {
       setSelectedCategory(null);
     }
-  }, [router.isReady, router.query.category]);
+  }, [router.isReady, router.query.category, categories]);
 
   useEffect(() => {
-    fetchCategories();
-    fetchProducts();
-  }, [selectedCategory]);
-
-  const handleCategoryClick = useCallback((id: string | null) => {
-    if (id) {
-      router.push(`/products?category=${id}`, undefined, { shallow: true });
-    } else {
-      router.push('/products', undefined, { shallow: true });
-    }
-  }, [router]);
-
-  const isCategoryActive = useCallback((cat: Category) => {
-    if (!selectedCategory) return false;
-    return cat.order?.toString() === selectedCategory || cat.id?.toString() === selectedCategory;
-  }, [selectedCategory]);
+    if (categories.length === 0) fetchCategories();
+  }, [categories.length]);
 
   const normalizeItem = (item: any) => item ? { ...item, id: item.id ?? item._id } : null;
 
-  const fetchCategories = async () => {
-    try {
-      const response = await api.get('/categories');
-      const data = response.data?.data || response.data || [];
-      setCategories(Array.isArray(data) ? data.map(normalizeItem).filter(Boolean) : []);
-    } catch (error) {
-      setCategories([]);
-    }
-  };
-
-  const fetchProducts = async () => {
-    setLoading(true);
-    setError(false);
+  const fetchProducts = useCallback(async () => {
+    setLoadingProducts(true);
+    setErrorProducts(false);
     try {
       const params = selectedCategory ? { category_id: selectedCategory } : {};
-      const response = await api.get('/products', { params });
+      const response = await api.get('/products', { params, timeout: 2500 });
       const data = response.data?.data || response.data || [];
-      setProducts(Array.isArray(data) ? data.map(normalizeItem).filter(Boolean) : []);
-    } catch (error) {
-      setError(true);
+      const list = Array.isArray(data) ? data.map(normalizeItem).filter(Boolean) : [];
+      if (list.length > 0) {
+        setProducts(list);
+      } else {
+        const filtered = selectedCategory
+          ? FALLBACK_PRODUCTS.filter((p) => p.category?.id?.toString() === selectedCategory)
+          : FALLBACK_PRODUCTS;
+        setProducts(filtered);
+      }
+    } catch {
+      const filtered = selectedCategory
+        ? FALLBACK_PRODUCTS.filter((p) => p.category?.id?.toString() === selectedCategory)
+        : FALLBACK_PRODUCTS;
+      setProducts(filtered);
     } finally {
-      setLoading(false);
+      setLoadingProducts(false);
     }
-  };
+  }, [selectedCategory]);
+
+  useEffect(() => {
+    if (router.isReady) {
+      fetchProducts();
+    }
+  }, [fetchProducts, router.isReady]);
+
+  const handleCategoryClick = useCallback((id: string | null) => {
+    if (id) {
+      const category = categories.find(c => c.id.toString() === id);
+      if (category && category.slug) {
+        router.push(`/products?category=${category.slug}`, undefined, { shallow: true });
+      } else {
+        router.push(`/products?category=${id}`, undefined, { shallow: true });
+      }
+    } else {
+      router.push('/products', undefined, { shallow: true });
+    }
+  }, [router, categories]);
+
+  const isCategoryActive = useCallback((cat: Category) => {
+    if (!selectedCategory) return false;
+    return cat.id?.toString() === selectedCategory;
+  }, [selectedCategory]);
 
   return (
     <Layout title={t.products.title}>
@@ -104,7 +111,7 @@ const Products = () => {
         {/* Hero Section */}
         <section className="relative overflow-hidden bg-black pt-32 pb-20 lg:pt-48 lg:pb-32">
           <img src="/images/breadcrumb.jpg" alt="Products" className="absolute inset-0 h-full w-full object-cover opacity-50" />
-          
+
           <FadeIn className="max-w-[1360px] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin relative z-10 text-center text-white">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-sm bg-white/10 text-white font-label-sm text-xs uppercase tracking-[0.2em] mb-6 border border-white/20">
               <span className="w-1.5 h-1.5 rounded-sm bg-secondary-fixed"></span>
@@ -122,25 +129,38 @@ const Products = () => {
         {/* Products Catalog */}
         <section className="w-full py-space-xl lg:py-28">
           <div className="max-w-[1360px] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin">
-            
-            {/* Filter Bar */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between mb-12 gap-6 bg-surface-container-lowest p-6 rounded-3xl shadow-sm border border-outline-variant/30">
-              <div className="flex items-center gap-3 px-2">
-                <div className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center">
-                  <FiFilter className="text-lg" />
+
+            {/* Glass Filter & Search Bar */}
+            <div className="glass-panel p-5 sm:p-6 rounded-3xl mb-12 flex flex-col gap-5">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="flex items-center gap-3 px-1">
+                  <div className="w-10 h-10 rounded-full bg-secondary/15 text-secondary border border-secondary/20 flex items-center justify-center shrink-0">
+                    <FiFilter className="text-lg" />
+                  </div>
+                  <span className="font-label-md text-sm text-on-surface font-bold uppercase tracking-widest">
+                    {t.products.filterByCategory}
+                  </span>
                 </div>
-                <span className="font-label-md text-sm text-on-surface font-bold uppercase tracking-widest">
-                  {t.products.filterByCategory}
-                </span>
+
+                <div className="relative w-full md:w-80">
+                  <FiSearch className={`absolute top-1/2 -translate-y-1/2 text-on-surface-variant ${language === 'ar' ? 'right-4' : 'left-4'}`} />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder={language === 'en' ? 'Search botanicals, herbs, seeds...' : 'ابحث عن الأعشاب والتوابل والبذور...'}
+                    className={`w-full py-2.5 rounded-full bg-background/70 border border-outline-variant/60 text-sm text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:border-secondary transition-colors ${language === 'ar' ? 'pr-11 pl-4' : 'pl-11 pr-4'}`}
+                  />
+                </div>
               </div>
-              
-              <div className="flex flex-wrap gap-3">
+
+              <div className="flex flex-wrap gap-2.5 pt-2 border-t border-outline-variant/30">
                 <button
                   onClick={() => handleCategoryClick(null)}
-                  className={`px-6 py-2.5 rounded-full font-label-md text-xs uppercase tracking-widest transition-all duration-300 ${
+                  className={`px-5 py-2 rounded-full font-label-md text-xs uppercase tracking-widest transition-all duration-300 ${
                     !selectedCategory
-                      ? 'bg-primary text-on-primary shadow-md scale-105'
-                      : 'bg-surface-container-high text-on-surface hover:bg-outline-variant/20 hover:text-primary font-medium'
+                      ? 'bg-secondary text-on-secondary shadow-md'
+                      : 'glass-pill text-on-surface hover:border-secondary hover:text-secondary font-medium'
                   }`}
                 >
                   {t.products.allCategories}
@@ -149,10 +169,10 @@ const Products = () => {
                   <button
                     key={category.id}
                     onClick={() => handleCategoryClick(category.id.toString())}
-                    className={`px-6 py-2.5 rounded-full font-label-md text-xs uppercase tracking-widest transition-all duration-300 ${
+                    className={`px-5 py-2 rounded-full font-label-md text-xs uppercase tracking-widest transition-all duration-300 ${
                       isCategoryActive(category)
-                        ? 'bg-primary text-on-primary shadow-md scale-105'
-                        : 'bg-surface-container-high text-on-surface hover:bg-outline-variant/20 hover:text-primary font-medium'
+                        ? 'bg-secondary text-on-secondary shadow-md'
+                        : 'glass-pill text-on-surface hover:border-secondary hover:text-secondary font-medium'
                     }`}
                   >
                     {language === 'en' ? category.name_en : category.name_ar}
@@ -190,38 +210,38 @@ const Products = () => {
                 <p className="font-body-md text-body-md text-on-surface-variant mb-space-lg">
                   {language === 'en' ? 'Unable to load products. Please try again.' : 'تعذر تحميل المنتجات. يرجى المحاولة مرة أخرى.'}
                 </p>
-                <button onClick={fetchProducts} className="inline-flex items-center gap-2 px-space-lg py-3 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-colors">
+                <button onClick={fetchProducts} className="inline-flex items-center gap-2 px-space-lg py-3 rounded-xl bg-primary text-on-primary font-label-md text-label-md hover:bg-primary/90 transition-colors">
                   <FiRefreshCw className="w-4 h-4" />
                   {language === 'en' ? 'Retry' : 'إعادة المحاولة'}
                 </button>
               </div>
-            ) : products.length === 0 ? (
-              <div className="bg-surface-container-lowest rounded-2xl max-w-lg mx-auto text-center p-space-xl border border-outline-variant/20 shadow-sm">
+            ) : filteredProducts.length === 0 ? (
+              <div className="glass-panel rounded-3xl max-w-lg mx-auto text-center p-space-xl">
                 <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-surface-container text-outline-variant flex items-center justify-center">
                   <FiSearch className="w-7 h-7" />
                 </div>
                 <h3 className="font-headline-sm text-headline-sm text-primary mb-2">{t.common.noData}</h3>
                 <p className="font-body-md text-body-md text-on-surface-variant">
-                  {language === 'en' ? 'No products found in this category.' : 'لم يتم العثور على منتجات في هذه الفئة.'}
+                  {language === 'en' ? 'No products matched your current filter.' : 'لم يتم العثور على منتجات مطابقة لبحثك.'}
                 </p>
               </div>
             ) : (
               <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {products.map((product) => (
+                {filteredProducts.map((product) => (
                   <StaggerItem key={product.id}>
                     <ProductCard
                       id={product.id}
                       name={language === 'en' ? product.name_en : product.name_ar}
-                      category={language === 'en' ? product.category.name_en : product.category.name_ar}
+                      category={language === 'en' ? (product.category?.name_en || '') : (product.category?.name_ar || '')}
                       description={language === 'en' ? product.short_description_en : product.short_description_ar}
-                      image={product.image}
-                      isFeatured={true}
+                      image={product.image ?? null}
+                      isFeatured={Boolean((product as any).is_featured ?? true)}
                     />
                   </StaggerItem>
                 ))}
               </StaggerGrid>
             )}
-            
+
           </div>
         </section>
       </div>

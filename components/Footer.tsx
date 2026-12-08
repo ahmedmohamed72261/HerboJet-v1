@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useAppStore } from '@/store';
 import { translations } from '@/lib/translations';
 import api from '@/lib/api';
+import { FALLBACK_CATEGORIES } from '@/lib/fallbackData';
 import { FiArrowRight, FiFacebook, FiInstagram, FiLinkedin, FiMail, FiMapPin, FiPhone, FiTwitter } from 'react-icons/fi';
 import { FaWhatsapp, FaTiktok } from 'react-icons/fa';
 
@@ -14,32 +15,42 @@ const Footer = () => {
 
   useEffect(() => {
     (async () => {
+      const slugToKey: Record<string, string> = {
+        herbs: t.nav.herbs,
+        spices: t.nav.spices,
+        seeds: t.nav.seeds,
+        'dried-flowers': t.nav.driedFlowers,
+        'herbal-teas': t.nav.herbalTeas,
+        botanicals: t.nav.botanicals,
+      };
+      const buildFallback = () =>
+        FALLBACK_CATEGORIES.map((c, idx) => ({
+          id: String(c.id),
+          order: idx,
+          slug: c.slug,
+          label: slugToKey[c.slug] || (language === 'en' ? c.name_en : c.name_ar),
+        }));
+
       try {
-        const res = await api.get('/categories');
+        const res = await api.get('/categories', { timeout: 2500 });
         const data = res.data?.data || res.data || [];
-        if (Array.isArray(data)) {
-          const slugToKey: Record<string, string> = {
-            herbs: t.nav.herbs,
-            spices: t.nav.spices,
-            seeds: t.nav.seeds,
-            'dried-flowers': t.nav.driedFlowers,
-            'herbal-teas': t.nav.herbalTeas,
-            botanicals: t.nav.botanicals,
-          };
+        if (Array.isArray(data) && data.length > 0) {
           setCategories(
             data
               .filter((c: any) => c.is_active !== false)
               .map((c: any) => ({
-                id: c._id || c.id,
+                id: String(c._id || c.id),
                 order: c.order ?? 0,
                 slug: c.slug,
                 label: slugToKey[c.slug] || (language === 'en' ? c.name_en : c.name_ar),
               }))
               .sort((a: any, b: any) => a.order - b.order)
           );
+        } else {
+          setCategories(buildFallback());
         }
       } catch {
-        // fallback silently
+        setCategories(buildFallback());
       }
     })();
   }, [language]);
@@ -81,8 +92,10 @@ const Footer = () => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       role="contentinfo"
-      className={`w-full bg-surface-container-lowest text-on-surface border-t border-outline-variant/30 ${language === 'ar' ? 'rtl' : ''}`}
+      className={`relative w-full overflow-hidden bg-surface-container-low text-on-surface border-t border-outline-variant/40 ${language === 'ar' ? 'rtl' : ''}`}
     >
+      <div className="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-secondary/10 blur-[110px]" />
+      <div className="pointer-events-none absolute -bottom-24 right-1/4 w-96 h-96 rounded-full bg-primary/10 blur-[110px]" />
       <div className="max-w-[1360px] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin py-space-xl lg:py-20">
         
         {/* Main Footer Content */}
@@ -92,7 +105,7 @@ const Footer = () => {
           <div className="flex flex-col lg:col-span-4">
             <Link href="/" className="mb-space-md flex items-center gap-space-sm">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface-container-high text-primary font-bold">
-                <span className="font-headline-sm text-[20px] tracking-tight">OH</span>
+                <span className="font-headline-sm text-[20px] tracking-tight">HJ</span>
               </div>
               <div className="flex flex-col">
                 <span className="font-headline-sm text-headline-sm leading-none text-on-surface tracking-tight">
@@ -185,7 +198,7 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="mt-space-xl flex flex-col items-center justify-between gap-4 border-t border-outline-variant/30 pt-space-md font-body-sm text-body-sm text-on-surface-variant md:flex-row">
-          <p>&copy; {new Date().getFullYear()} Organic Herbs Co. {footerText.rights}</p>
+          <p>&copy; {new Date().getFullYear()} HerboJet Botanicals Egypt. {footerText.rights}</p>
           <div className="flex items-center gap-space-md">
             <Link href="/" className="transition-colors hover:text-primary">{footerText.terms}</Link>
             <Link href="/" className="transition-colors hover:text-primary">{footerText.privacy}</Link>

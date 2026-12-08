@@ -14,18 +14,23 @@ export function PageLoader({ className = '', label }: PageLoaderProps) {
     <div
       className={`flex min-h-[280px] flex-col items-center justify-center gap-5 ${className}`}
     >
-      <motion.div
-        className="relative h-12 w-12"
-        animate={{ rotate: 360 }}
-        transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
-      >
-        <span className="absolute inset-0 rounded-full border-2 border-[#d6a757]/25" />
-        <span className="absolute inset-0 rounded-full border-2 border-transparent border-t-[#d6a757]" />
-      </motion.div>
+      <div className="relative flex h-14 w-14 items-center justify-center">
+        <motion.span
+          className="absolute inset-0 rounded-full border-2 border-secondary/20"
+          animate={{ scale: [1, 1.12, 1] }}
+          transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+        />
+        <motion.span
+          className="absolute inset-0 rounded-full border-2 border-transparent border-t-secondary border-r-primary/50"
+          animate={{ rotate: 360 }}
+          transition={{ duration: 1.1, repeat: Infinity, ease: 'linear' }}
+        />
+        <span className="h-2.5 w-2.5 rounded-full bg-secondary" />
+      </div>
       <motion.p
-        className="text-sm font-bold uppercase tracking-[0.16em] text-[#566359] dark:text-white/60"
-        animate={{ opacity: [0.45, 1, 0.45] }}
-        transition={{ duration: 1.5, repeat: Infinity }}
+        className="text-xs font-bold uppercase tracking-[0.2em] text-on-surface-variant"
+        animate={{ opacity: [0.5, 1, 0.5] }}
+        transition={{ duration: 1.6, repeat: Infinity }}
       >
         {text}
       </motion.p>

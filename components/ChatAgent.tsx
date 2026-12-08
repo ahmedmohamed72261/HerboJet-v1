@@ -12,14 +12,14 @@ interface Message {
 
 const translations = {
   en: {
-    chatTitle: 'Herba Support',
+    chatTitle: 'HerboJet Support',
     chatSubtitle: 'How can we help?',
     inputPlaceholder: 'Ask a question...',
     sendButton: 'Send',
     suggestedQuestions: 'Suggested questions:',
     greetings: [
       'Hello! 👋 How can we assist you today?',
-      'Welcome to Herba! What would you like to know?',
+      'Welcome to HerboJet Botanicals! What would you like to know?',
       'Hi there! Feel free to ask us anything about our products.',
     ],
     quickQuestions: [
@@ -39,7 +39,7 @@ const translations = {
       quality:
         'All our products undergo strict quality control. We are committed to providing the finest natural products.',
       contact:
-        'You can reach us via WhatsApp (bottom right), email at info@herba.com, or through our contact form.',
+        'You can reach us via WhatsApp (bottom right), email at info@organicherbseg.com, or through our contact form.',
       payment:
         'We accept major credit cards, bank transfers, and other secure payment methods at checkout.',
       storage:
@@ -47,14 +47,14 @@ const translations = {
     },
   },
   ar: {
-    chatTitle: 'دعم Herba',
+    chatTitle: 'دعم هيربوجيت (HerboJet)',
     chatSubtitle: 'كيف يمكننا مساعدتك؟',
     inputPlaceholder: 'اطرح سؤالا...',
     sendButton: 'إرسال',
     suggestedQuestions: 'أسئلة مقترحة:',
     greetings: [
       'مرحبا! 👋 كيف يمكننا مساعدتك اليوم؟',
-      'أهلا بك في Herba! ماذا تريد أن تعرف؟',
+      'أهلا بك في هيربوجيت مصر! ماذا تريد أن تعرف؟',
       'مرحبا! لا تتردد في السؤال عن منتجاتنا.',
     ],
     quickQuestions: [
@@ -73,7 +73,7 @@ const translations = {
       quality:
         'جميع منتجاتنا تخضع لمراقبة جودة صارمة. نلتزم بتقديم أفضل المنتجات الطبيعية.',
       contact:
-        'يمكنك التواصل معنا عبر WhatsApp (الزاوية السفلى)، البريد الإلكتروني info@herba.com، أو نموذج التواصل.',
+        'يمكنك التواصل معنا عبر WhatsApp (الزاوية السفلى)، البريد الإلكتروني info@organicherbseg.com، أو نموذج التواصل.',
       payment:
         'نقبل بطاقات الائتمان الرئيسية والتحويلات البنكية وطرق دفع آمنة أخرى.',
       storage:
@@ -295,16 +295,16 @@ export default function ChatAgent() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: 20 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className={`fixed bottom-32 z-40 w-96 max-w-[calc(100vw-2rem)] rounded-3xl bg-white shadow-2xl overflow-hidden flex flex-col h-96 dark:bg-gray-800 ${isRTL ? 'left-8' : 'right-8'}`}
+            className={`fixed bottom-32 z-40 w-96 max-w-[calc(100vw-2rem)] rounded-3xl bg-surface-container-lowest shadow-2xl border border-outline-variant/40 overflow-hidden flex flex-col h-96 ${isRTL ? 'left-8' : 'right-8'}`}
           >
             {/* Header */}
-            <div className="bg-gradient-to-r from-herba-dark to-herba-green p-6 text-white">
+            <div className="bg-primary p-6 text-on-primary">
               <h3 className="text-xl font-bold">{t.chatTitle}</h3>
               <p className="text-sm opacity-90">{t.chatSubtitle}</p>
             </div>
 
             {/* Messages Container */}
-            <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-gradient-to-b from-herba-light to-white dark:from-gray-700 dark:to-gray-800">
+            <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-background">
               <AnimatePresence>
                 {showQuestions && messages.some((m) => m.type === 'agent') && (
                   <motion.div
@@ -312,10 +312,10 @@ export default function ChatAgent() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
                     transition={{ duration: 0.4, delay: 0.2 }}
-                    className="space-y-3 mb-4 p-4 bg-white dark:bg-gray-700 rounded-xl border border-gray-200 dark:border-gray-600"
+                    className="space-y-3 mb-4 p-4 bg-surface rounded-xl border border-outline-variant/30"
                   >
                     <div className="flex items-center justify-between">
-                      <p className="text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wide">
+                      <p className="text-xs font-semibold text-on-surface-variant uppercase tracking-wide">
                         {t.suggestedQuestions}
                       </p>
                       <motion.button
@@ -323,7 +323,7 @@ export default function ChatAgent() {
                         whileHover={{ scale: 1.1, rotate: 90 }}
                         whileTap={{ scale: 0.95 }}
                         transition={{ duration: 0.2 }}
-                        className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                        className="text-on-surface-variant hover:text-on-surface"
                         title={language === 'en' ? 'Close' : 'إغلاق'}
                       >
                         <FiX className="h-5 w-5" />
@@ -340,10 +340,10 @@ export default function ChatAgent() {
                           }}
                           initial={{ opacity: 0, x: isRTL ? 20 : -20 }}
                           animate={{ opacity: 1, x: 0 }}
-                          whileHover={{ scale: 1.02, x: isRTL ? 15 : -15 }}
+                          whileHover={{ scale: 1.02, x: isRTL ? 6 : -6 }}
                           whileTap={{ scale: 0.98 }}
                           transition={{ duration: 0.3, delay: idx * 0.08 }}
-                          className="text-left px-3 py-2 text-sm bg-gradient-to-r from-herba-light to-white dark:from-gray-600 dark:to-gray-700 text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-500 rounded-lg hover:bg-herba-green hover:text-white hover:border-herba-green transition-all duration-200 truncate"
+                          className="text-start px-3 py-2 text-sm bg-surface-container text-on-surface border border-outline-variant/30 rounded-lg hover:bg-primary hover:text-on-primary hover:border-primary transition-all duration-200 truncate"
                         >
                           {question}
                         </motion.button>
@@ -364,8 +364,8 @@ export default function ChatAgent() {
                   <div
                     className={`max-w-xs px-4 py-3 rounded-2xl ${
                       message.type === 'user'
-                        ? 'bg-herba-green text-white rounded-br-none'
-                        : 'bg-gray-100 text-gray-900 rounded-bl-none dark:bg-gray-600 dark:text-white'
+                        ? 'bg-primary text-on-primary rounded-br-none'
+                        : 'bg-surface-container text-on-surface rounded-bl-none'
                     }`}
                   >
                     <p className="text-sm">{message.text}</p>
@@ -379,7 +379,7 @@ export default function ChatAgent() {
                   animate={{ opacity: 1 }}
                   className="flex justify-start"
                 >
-                  <div className="bg-gray-100 px-4 py-3 rounded-2xl rounded-bl-none dark:bg-gray-600">
+                  <div className="bg-surface-container px-4 py-3 rounded-2xl rounded-bl-none">
                     <div className="flex space-x-2">
                       {[0, 1, 2].map((i) => (
                         <motion.div
@@ -390,7 +390,7 @@ export default function ChatAgent() {
                             repeat: Infinity,
                             delay: i * 0.1,
                           }}
-                          className="w-2 h-2 bg-gray-400 rounded-full"
+                          className="w-2 h-2 bg-on-surface-variant rounded-full"
                         />
                       ))}
                     </div>
@@ -401,7 +401,7 @@ export default function ChatAgent() {
             </div>
 
             {/* Input Area */}
-            <div className="border-t border-gray-200 p-4 bg-white dark:bg-gray-800 dark:border-gray-700">
+            <div className="border-t border-outline-variant/30 p-4 bg-surface-container-lowest">
               <div className="flex items-end gap-3">
                 <textarea
                   value={inputValue}
@@ -409,7 +409,7 @@ export default function ChatAgent() {
                   onKeyPress={handleKeyPress}
                   placeholder={t.inputPlaceholder}
                   rows={1}
-                  className={`flex-1 px-4 py-2 border border-gray-200 rounded-full bg-gray-50 text-sm focus:outline-none focus:ring-2 focus:ring-herba-green dark:bg-gray-700 dark:border-gray-600 dark:text-white resize-none ${
+                  className={`flex-1 px-4 py-2 border border-outline-variant/40 rounded-full bg-surface-container text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary resize-none ${
                     isRTL ? 'text-right' : 'text-left'
                   }`}
                 />
@@ -418,7 +418,7 @@ export default function ChatAgent() {
                   disabled={!inputValue.trim() || isLoading}
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-herba-green text-white hover:bg-green-700 disabled:opacity-50 transition-colors"
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-on-primary hover:bg-primary/90 disabled:opacity-50 transition-colors"
                 >
                   <FiSend className="h-5 w-5" />
                 </motion.button>
