@@ -423,71 +423,75 @@ const Home = () => {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
                     transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                    className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 lg:gap-6 items-end pt-4 sm:pt-12"
+                    className="grid grid-cols-3 gap-2.5 sm:gap-5 lg:gap-6 items-end pt-6 sm:pt-12"
                   >
                     {HERO_SHOWCASE[heroFilter].map((card, idx) => (
-                      <motion.div
+                      <div
                         key={`${heroFilter}-${card.num}`}
-                        initial={{ opacity: 0, y: 28, scale: 0.96 }}
-                        animate={{
-                          opacity: 1,
-                          y: idx === 1 ? -28 : 0,
-                          scale: 1,
-                        }}
-                        transition={{
-                          duration: 0.55,
-                          delay: idx * 0.09,
-                          ease: [0.22, 1, 0.36, 1],
-                        }}
-                        whileHover={{
-                          y: idx === 1 ? -38 : -10,
-                          transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] },
-                        }}
-                        className="will-change-transform"
+                        className={idx === 1 ? '-translate-y-2.5 sm:-translate-y-7' : ''}
                       >
-                        <Link
-                          href={`/products?category=${card.category}`}
-                          className={`group relative block bg-surface-container-lowest rounded-[1.35rem] overflow-hidden border transition-shadow duration-500 ${
-                            idx === 1
-                              ? 'border-secondary/40 shadow-[0_24px_56px_-12px_rgba(23,44,33,0.18)] dark:shadow-[0_24px_56px_-12px_rgba(0,0,0,0.7)]'
-                              : 'border-outline-variant/70 shadow-[0_18px_42px_-14px_rgba(23,44,33,0.12)] dark:shadow-[0_18px_42px_-14px_rgba(0,0,0,0.55)]'
-                          } hover:border-secondary/60`}
+                        <motion.div
+                          initial={{ opacity: 0, y: 20, scale: 0.96 }}
+                          animate={{
+                            opacity: 1,
+                            y: 0,
+                            scale: 1,
+                          }}
+                          transition={{
+                            duration: 0.5,
+                            delay: idx * 0.08,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
+                          whileHover={{
+                            y: -8,
+                            transition: { duration: 0.25, ease: [0.22, 1, 0.36, 1] },
+                          }}
+                          className="will-change-transform"
                         >
-                          <div
-                            className={`relative aspect-[4/3.6] sm:aspect-[3/3.65] w-full overflow-hidden ${
-                              card.editorial === false
-                                ? 'bg-[#efeae0] dark:bg-[#ddd5c4] p-3 flex items-center justify-center'
-                                : 'bg-surface-container-low'
-                            }`}
+                          <Link
+                            href={`/products?category=${card.category}`}
+                            className={`group relative block bg-surface-container-lowest rounded-xl sm:rounded-[1.35rem] overflow-hidden border transition-shadow duration-500 ${
+                              idx === 1
+                                ? 'border-secondary/40 shadow-[0_18px_42px_-12px_rgba(23,44,33,0.16)] dark:shadow-[0_24px_56px_-12px_rgba(0,0,0,0.7)]'
+                                : 'border-outline-variant/70 shadow-[0_14px_34px_-14px_rgba(23,44,33,0.12)] dark:shadow-[0_18px_42px_-14px_rgba(0,0,0,0.55)]'
+                            } hover:border-secondary/60`}
                           >
-                            <img
-                              src={card.image}
-                              alt={language === 'en' ? card.nameEn : card.nameAr}
-                              className={`w-full h-full transition-transform duration-700 group-hover:scale-105 ${
+                            <div
+                              className={`relative aspect-[3/3.45] sm:aspect-[3/3.65] w-full overflow-hidden ${
                                 card.editorial === false
-                                  ? 'object-contain mix-blend-multiply'
-                                  : 'object-cover'
+                                  ? 'bg-[#efeae0] dark:bg-[#ddd5c4] p-2 sm:p-3 flex items-center justify-center'
+                                  : 'bg-surface-container-low'
                               }`}
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-                          </div>
-                          <div className="p-4 sm:p-5 text-start bg-surface-container-lowest border-t border-outline-variant/25">
-                            <h3 className="font-serif text-sm lg:text-[15px] font-bold text-on-background tracking-wide group-hover:text-secondary transition-colors flex items-baseline gap-1.5">
-                              <span className="font-sans text-[13px] font-bold tabular-nums text-secondary">
-                                {card.num}
+                            >
+                              <img
+                                src={card.image}
+                                alt={language === 'en' ? card.nameEn : card.nameAr}
+                                className={`w-full h-full transition-transform duration-700 group-hover:scale-105 ${
+                                  card.editorial === false
+                                    ? 'object-contain mix-blend-multiply'
+                                    : 'object-cover'
+                                }`}
+                              />
+                              <div className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                            </div>
+                            <div className="p-2 sm:p-4 lg:p-5 text-start bg-surface-container-lowest border-t border-outline-variant/25">
+                              <h3 className="font-serif text-[10px] sm:text-sm lg:text-[15px] font-bold text-on-background tracking-wide group-hover:text-secondary transition-colors flex items-baseline gap-1 sm:gap-1.5 leading-tight">
+                                <span className="font-sans text-[9px] sm:text-[13px] font-bold tabular-nums text-secondary shrink-0">
+                                  {card.num}
+                                </span>
+                                <span className="font-sans text-[9px] sm:text-xs text-outline shrink-0">/</span>
+                                <span className="truncate">{language === 'en' ? card.nameEn : card.nameAr}</span>
+                              </h3>
+                              <p className="text-[9px] sm:text-xs italic text-on-surface-variant mt-0.5 sm:mt-1 mb-1.5 sm:mb-3 truncate">
+                                {card.latin}
+                              </p>
+                              <span className="inline-flex items-center max-w-full truncate px-1.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-surface-container-low text-[8px] sm:text-[11px] font-medium text-on-surface-variant border border-outline-variant/60 group-hover:border-secondary/45 transition-colors">
+                                {language === 'en' ? card.tagEn : card.tagAr}
                               </span>
-                              <span className="font-sans text-xs text-outline">/</span>
-                              <span className="truncate">{language === 'en' ? card.nameEn : card.nameAr}</span>
-                            </h3>
-                            <p className="text-xs italic text-on-surface-variant mt-1 mb-3 truncate">
-                              {card.latin}
-                            </p>
-                            <span className="inline-flex items-center max-w-full truncate px-3 py-1 rounded-full bg-surface-container-low text-[11px] font-medium text-on-surface-variant border border-outline-variant/60 group-hover:border-secondary/45 transition-colors">
-                              {language === 'en' ? card.tagEn : card.tagAr}
-                            </span>
-                          </div>
-                        </Link>
-                      </motion.div>
+                            </div>
+                          </Link>
+                        </motion.div>
+                      </div>
                     ))}
                   </motion.div>
                 </AnimatePresence>
@@ -496,9 +500,9 @@ const Home = () => {
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.55, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                  className="mt-6 sm:mt-2 flex justify-center"
+                  className="mt-4 sm:mt-2 flex justify-center"
                 >
-                  <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-surface-container-lowest/95 backdrop-blur-md border border-outline-variant/60 shadow-[0_10px_28px_-6px_rgba(23,44,33,0.08)] dark:shadow-[0_10px_28px_-6px_rgba(0,0,0,0.45)] text-xs sm:text-sm font-medium text-on-surface-variant text-center">
+                  <div className="inline-flex items-center gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-surface-container-lowest/95 backdrop-blur-md border border-outline-variant/60 shadow-[0_10px_28px_-6px_rgba(23,44,33,0.08)] dark:shadow-[0_10px_28px_-6px_rgba(0,0,0,0.45)] text-[11px] sm:text-sm font-medium text-on-surface-variant text-center">
                     <span className="w-2 h-2 rounded-full bg-secondary animate-pulse shrink-0" />
                     <span>
                       {language === 'en'
